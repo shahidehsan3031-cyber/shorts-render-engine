@@ -56,10 +56,15 @@ jobs:
           exec(compile(s, str(p), 'exec'), {})
           "
 
+      - name: Install EGL/Mesa software GL for Blender 5.3 Grease Pencil Line Art
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri libx11-6 libxi6 libxkbcommon0 libsm6 xvfb
+
       - name: Render Captain V3 Iter ${{ inputs.iter_num }}
         run: |
           mkdir -p renders/frame_match_v3
-          RENDER_ROOT="$PWD/render_workspace" /tmp/blender-5.3.1/blender --factory-startup -b --python scripts_v3/match_captain_v3.py -- "$PWD/renders/frame_match_v3/captain_iter${{ inputs.iter_num }}.png"
+          LIBGL_ALWAYS_SOFTWARE=1 RENDER_ROOT="$PWD/render_workspace" xvfb-run -a /tmp/blender-5.3.1/blender --factory-startup -b --python scripts_v3/match_captain_v3.py -- "$PWD/renders/frame_match_v3/captain_iter${{ inputs.iter_num }}.png"
           ls -lh "renders/frame_match_v3/captain_iter${{ inputs.iter_num }}.png"
 
       - name: Upload rendered PNG artifact
