@@ -1,0 +1,31 @@
+{
+  "overall_score": 4.2,
+  "axes": {
+    "character_model_face": 4,
+    "layers_costume": 5,
+    "cloth_physics": 3,
+    "materials_textures": 3,
+    "lighting_grade": 4,
+    "camera_lens": 4,
+    "composition": 5,
+    "environment_props": 3
+  },
+  "remaining_differences": [
+    {
+      "axis": "environment_props",
+      "gap": "Low-poly primitive shapes vs realistic WWII assets",
+      "concrete_blender_fix": "Replace cone trees and cylinder plane with high-fidelity scanned assets"
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Clean sunny day vs gritty overcast atmosphere",
+      "concrete_blender_fix": "Swap current HDRI for a cloudy sky and add a noise-based color grade"
+    },
+    {
+      "axis": "character_model_face",
+      "gap": "Closed-eye expression and blocky head vs open-eyed reference",
+      "concrete_blender_fix": "Update UV texture for eyes and soften head bevels"
+    }
+  ],
+  "biggest_blocker_to_10": "Extreme discrepancy between low-poly placeholder assets and the realistic, textured reference environment."
+}

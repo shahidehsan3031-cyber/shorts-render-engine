@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+render_workspace/
+renders/
+/assets/
+/assets_v2/
+/assets_v3/*
+!/assets_v3/aircraft/
+*.blend
+*.blend[0-9]
+*.hdr
+*.exr
+*.mp4
+.env
+.env.*

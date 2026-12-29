@@ -1,0 +1,52 @@
+{
+  "overall_score": 4.5,
+  "axes": {
+    "character_model_face": 6,
+    "layers_costume": 5,
+    "cloth_physics": 3,
+    "materials_textures": 4,
+    "lighting_grade": 5,
+    "camera_lens": 4,
+    "composition": 6,
+    "environment_props": 4
+  },
+  "remaining_differences": [
+    {
+      "axis": "materials_textures",
+      "gap": "The aircraft fuselage lacks the high-contrast metallic specular highlights and the specific 'W' insignia/decals present in the reference.",
+      "concrete_fix": "Apply a PBR metallic shader with higher roughness variance and add a decal layer for the 'W' emblem on the nose cone."
+    },
+    {
+      "axis": "cloth_physics",
+      "gap": "The scarf in the reference is dynamic and wind-blown; the clone's scarf is static and stiff.",
+      "concrete_fix": "Enable cloth simulation with a wind force field or use a shape key animation to simulate airflow."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "The ground texture is too clean and lacks the muddy, high-frequency detail of the reference.",
+      "concrete_fix": "Increase displacement map intensity and add a layer of procedural mud/puddle shaders with higher normal map depth."
+    },
+    {
+      "axis": "camera_lens",
+      "gap": "The reference has a wider field of view and significant motion blur on the propeller; the clone is too tight and the propeller blur is insufficient.",
+      "concrete_fix": "Increase camera focal length to wider setting and increase motion blur samples/shutter speed settings."
+    }
+  ],
+  "biggest_blocker_to_10": "The lack of environmental integration and high-frequency surface detail (mud, metallic wear, and dynamic cloth) makes the scene feel like a sterile 3D render rather than a cohesive, lived-in cinematic shot.",
+  "objective_metrics": {
+    "ssim": 0.2383,
+    "palette_delta_e": 7.5,
+    "pixel_mean_delta_e": 19.52,
+    "region_delta_e": {
+      "sky": 14.46,
+      "mid_hero": 5.61,
+      "ground": 2.71
+    },
+    "lum_p05_p50_p95": [
+      39.0,
+      114.0,
+      214.0
+    ],
+    "fft_hf_mid": 0.2845
+  }
+}

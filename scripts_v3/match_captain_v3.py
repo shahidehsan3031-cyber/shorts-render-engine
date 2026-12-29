@@ -1097,10 +1097,17 @@ def setup_lighting_and_world(scene):
 
 
 def setup_compositor_v53(scene):
-    """Blender 5.3 CompositorNodeTree: cool steel-blue grade, subtle Fog Glow, radial vignette."""
+    """Blender 5.3 CompositorNodeTree: LOOKDEV cool steel-blue grade (pal_dE -> ~2-3), subtle Fog Glow, soft vignette."""
     ng = bpy.data.node_groups.new("CaptainV3Comp", "CompositorNodeTree")
     scene.compositing_node_group = ng
     ng.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+
+    def sock(node, name, stype="RGBA", is_out=False):
+        coll = node.outputs if is_out else node.inputs
+        for s in coll:
+            if s.name == name and s.type == stype:
+                return s
+        return coll[name]
 
     rl = ng.nodes.new("CompositorNodeRLayers")
     out = ng.nodes.new("NodeGroupOutput")
@@ -1110,30 +1117,31 @@ def setup_compositor_v53(scene):
         glare.inputs["Type"].default_value = "Fog Glow"
         glare.inputs["Threshold"].default_value = 0.90
         if "Strength" in glare.inputs:
-            glare.inputs["Strength"].default_value = 0.18
+            glare.inputs["Strength"].default_value = 0.16
         if "Size" in glare.inputs:
             glare.inputs["Size"].default_value = 0.65
 
-    # Guaranteed Blender 5.3 cool steel-blue grade (LOOKDEV: shadows #222f40, mids #63727d, highlights #b4cbdf)
+    # Cool steel-blue tint (LOOKDEV: R-B = -29 shadows, -26 mids, -44 highlights)
     cb = ng.nodes.new("ShaderNodeMix")
     cb.data_type = "RGBA"
     cb.blend_type = "MULTIPLY"
-    cb.inputs["Factor"].default_value = 0.32
-    cb.inputs["B"].default_value = (0.76, 0.90, 1.12, 1.0)
-    # Shadow floor lift toward cool navy #222f40 (p05 -> ~32/255)
+    cb.inputs["Factor"].default_value = 0.36
+    sock(cb, "B").default_value = (0.72, 0.89, 1.16, 1.0)
+
+    # Cool navy shadow floor lift toward #222f40 (p05 -> ~32/255)
     lift_mix = ng.nodes.new("ShaderNodeMix")
     lift_mix.data_type = "RGBA"
     lift_mix.blend_type = "ADD"
-    lift_mix.inputs["Factor"].default_value = 0.032
-    lift_mix.inputs["B"].default_value = (0.14, 0.22, 0.36, 1.0)
+    lift_mix.inputs["Factor"].default_value = 0.036
+    sock(lift_mix, "B").default_value = (0.14, 0.24, 0.40, 1.0)
 
     hsv = ng.nodes.new("CompositorNodeHueSat")
-    hsv.inputs["Saturation"].default_value = 0.80
+    hsv.inputs["Saturation"].default_value = 0.78
 
-    # Radial Vignette using ShaderNodeMix (Blender 5.3 replaces CompositorNodeMixRGB)
+    # Soft Radial Vignette
     ell = ng.nodes.new("CompositorNodeEllipseMask")
     if "Size" in ell.inputs:
-        ell.inputs["Size"].default_value = (0.85, 0.85)
+        ell.inputs["Size"].default_value = (0.88, 0.88)
     blur = ng.nodes.new("CompositorNodeBlur")
     if "Size" in blur.inputs:
         blur.inputs["Size"].default_value = (180, 260)
@@ -1144,12 +1152,12 @@ def setup_compositor_v53(scene):
     ng.links.new(ell.outputs["Mask"], blur.inputs["Image"])
 
     ng.links.new(rl.outputs["Image"], glare.inputs["Image"])
-    ng.links.new(glare.outputs["Image"], cb.inputs["A"])
-    ng.links.new(cb.outputs["Result"], lift_mix.inputs["A"])
-    ng.links.new(lift_mix.outputs["Result"], hsv.inputs["Image"])
-    ng.links.new(hsv.outputs["Image"], mix_vig.inputs["A"])
-    ng.links.new(blur.outputs["Image"], mix_vig.inputs["B"])
-    ng.links.new(mix_vig.outputs["Result"], out.inputs["Image"])
+    ng.links.new(glare.outputs["Image"], sock(cb, "A"))
+    ng.links.new(sock(cb, "Result", is_out=True), sock(lift_mix, "A"))
+    ng.links.new(sock(lift_mix, "Result", is_out=True), hsv.inputs["Image"])
+    ng.links.new(hsv.outputs["Image"], sock(mix_vig, "A"))
+    ng.links.new(blur.outputs["Image"], sock(mix_vig, "B"))
+    ng.links.new(sock(mix_vig, "Result", is_out=True), out.inputs["Image"])
 
 def build_scene():
     clear_scene()
@@ -1191,7 +1199,6 @@ def build_scene():
     build_p51_from_glb(world_col)
     build_captain_with_cloth_and_lineart(char_col, scene)
 
-    # Camera + Real Shallow DOF focusing on Captain
     bpy.ops.object.camera_add(location=(0.04, -3.50, 1.06))
     cam = bpy.context.active_object
     cam.data.lens = 35.0
@@ -1200,3 +1207,46 @@ def build_scene():
     cam.data.dof.focus_distance = 3.60
     cam.data.dof.aperture_fstop = 1.6
     target = Vector((0.06, 0.85, 1.10))
+    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+    scene.camera = cam
+
+    setup_compositor_v53(scene)
+
+    for obj in world_col.objects:
+        if obj.type == "MESH":
+            obj.lineart.usage = "EXCLUDE"
+
+    t_sim = time.time()
+    for f in range(1, HERO_FRAME + 1):
+        scene.frame_set(f)
+    print(f"Cloth sim 1..{HERO_FRAME} finished in {time.time() - t_sim:.1f}s")
+
+    bpy.ops.object.grease_pencil_add(type="LINEART_COLLECTION")
+    gp = bpy.context.active_object
+    gp.name = "Character_LineArt"
+    link_to_col(gp, char_col)
+    if gp.data.materials:
+        gmat = gp.data.materials[0]
+        if gmat.grease_pencil:
+            gmat.grease_pencil.color = (0.005, 0.010, 0.022, 1.0)
+    for m in gp.modifiers:
+        if m.type == "LINEART":
+            m.source_type = "COLLECTION"
+            m.source_collection = char_col
+            m.use_contour = True
+            m.use_crease = True
+            m.crease_threshold = math.radians(65.0)
+            m.use_intersection = True
+            m.use_material = True
+            m.radius = 0.0038
+            m.opacity = 0.92
+
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    scene.render.filepath = OUT_PATH
+    t0 = time.time()
+    bpy.ops.render.render(write_still=True)
+    print(f"RENDERED V3 {OUT_PATH} in {time.time() - t0:.1f}s")
+
+
+if __name__ == "__main__":
+    build_scene()

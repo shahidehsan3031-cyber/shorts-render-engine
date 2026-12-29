@@ -1,0 +1,31 @@
+{
+  "overall_score": 4.5,
+  "axes": {
+    "character_model_face": 4,
+    "layers_costume": 4,
+    "cloth_physics": 3,
+    "materials_textures": 3,
+    "lighting_grade": 4,
+    "camera_lens": 5,
+    "composition": 6,
+    "environment_props": 4
+  },
+  "remaining_differences": [
+    {
+      "axis": "materials_textures",
+      "gap": "Clean procedural shaders vs gritty illustrative cel-shading",
+      "concrete_blender_fix": "Implement Shader-to-RGB nodes with constant color ramps and noise-driven line art"
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Flat neutral lighting vs warm high-contrast bloom",
+      "concrete_blender_fix": "Set lamp to 3000K and add Glare/Color Balance nodes in Compositor"
+    },
+    {
+      "axis": "character_model_face",
+      "gap": "3D geometric primitives vs 2D expressive line art",
+      "concrete_blender_fix": "Project Grease Pencil strokes onto face mesh for hand-drawn features"
+    }
+  ],
+  "biggest_blocker_to_10": "The fundamental stylistic gap between low-poly 3D primitives and the reference's hand-drawn cel-shaded aesthetic."
+}

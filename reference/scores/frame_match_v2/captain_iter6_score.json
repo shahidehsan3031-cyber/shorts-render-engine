@@ -1,0 +1,46 @@
+{
+  "overall_score": 6.2,
+  "axes": {
+    "character_model_face": 5.8,
+    "layers_costume": 6.0,
+    "cloth_physics": 4.5,
+    "materials_textures": 5.5,
+    "lighting_grade": 5.7,
+    "camera_lens": 5.2,
+    "composition": 6.8,
+    "environment_props": 6.1
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "Head is too spherical; hair lacks the specific stylized silhouette of the reference.",
+      "concrete_fix": "Squash head mesh vertically and reshape hair geometry to match the flatter, wider reference profile."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Clone is overly saturated with high contrast; reference is desaturated and hazy.",
+      "concrete_fix": "Lower global saturation, reduce blue channel intensity, and add a Mist pass for atmospheric depth."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "Ground material is too reflective and wet; plane textures are too clean.",
+      "concrete_fix": "Increase roughness on ground shader and add a noise-driven grime overlay to the plane's fuselage."
+    },
+    {
+      "axis": "cloth_physics",
+      "gap": "Scarf appears rigid and lacks the organic, wind-swept flow of the original.",
+      "concrete_fix": "Apply a Cloth simulation with a Wind force or manually sculpt more fluid, tapered folds."
+    }
+  ],
+  "biggest_blocker_to_10": "The clean, high-fidelity PBR look of the clone clashes with the compressed, stylized, and atmospheric grit of the reference.",
+  "objective_metrics": {
+    "ssim": 0.1725,
+    "palette_delta_e": 3.34,
+    "pixel_mean_delta_e": 17.97,
+    "region_delta_e": {
+      "sky": 7.6,
+      "mid_hero": 2.7,
+      "ground": 6.73
+    }
+  }
+}

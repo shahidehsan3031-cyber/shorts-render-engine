@@ -1,0 +1,47 @@
+{
+  "overall_score": 3.0,
+  "axes": {
+    "character_model_face": 1,
+    "layers_costume": 1,
+    "cloth_physics": 1,
+    "materials_textures": 1,
+    "lighting_grade": 4,
+    "camera_lens": 6,
+    "composition": 7,
+    "environment_props": 8
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "Character is rendered as a flat black silhouette with no facial features or skin texture.",
+      "concrete_fix": "Check material assignment; ensure the character mesh has the correct diffuse/albedo texture applied and is not being overridden by a black emission or shadow-only shader."
+    },
+    {
+      "axis": "layers_costume",
+      "gap": "Missing clothing geometry, textures, and details present in the reference.",
+      "concrete_fix": "Import the character asset with full geometry and UV-mapped textures; verify that the character is not being culled or hidden by a visibility mask."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "The character is not receiving light from the environment, causing a complete loss of depth.",
+      "concrete_fix": "Ensure the character mesh is included in the light linking/collection and that the material is set to receive shadows and reflections from the HDRI/environment lights."
+    }
+  ],
+  "biggest_blocker_to_10": "The character model is completely unrendered (black silhouette), failing to display any geometry, textures, or lighting interaction.",
+  "objective_metrics": {
+    "ssim": 0.0868,
+    "palette_delta_e": 17.05,
+    "pixel_mean_delta_e": 26.64,
+    "region_delta_e": {
+      "sky": 13.99,
+      "mid_hero": 22.46,
+      "ground": 20.53
+    },
+    "lum_p05_p50_p95": [
+      2.0,
+      41.0,
+      209.0
+    ],
+    "fft_hf_mid": 0.2422
+  }
+}

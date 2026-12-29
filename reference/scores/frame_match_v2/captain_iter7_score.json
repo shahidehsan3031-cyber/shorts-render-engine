@@ -1,0 +1,46 @@
+{
+  "overall_score": 5.5,
+  "axes": {
+    "character_model_face": 6,
+    "layers_costume": 5,
+    "cloth_physics": 4,
+    "materials_textures": 5,
+    "lighting_grade": 4,
+    "camera_lens": 6,
+    "composition": 7,
+    "environment_props": 5
+  },
+  "remaining_differences": [
+    {
+      "axis": "lighting_grade",
+      "gap": "Reference has high-contrast, moody, overcast cinematic lighting with deep shadows; V2 is flat, over-exposed, and lacks ambient occlusion.",
+      "concrete_fix": "Reduce global exposure, increase world environment contrast, and add a strong directional light with a cooler blue tint to simulate overcast sky."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "Ground plane in V2 is too glossy/wet and lacks the muddy, high-frequency texture detail of the reference.",
+      "concrete_fix": "Apply a displacement map with high-frequency noise to the ground plane and reduce specular/roughness values to match a matte, wet-earth look."
+    },
+    {
+      "axis": "layers_costume",
+      "gap": "Character scarf and jacket lack the complex folds and secondary motion seen in the reference.",
+      "concrete_fix": "Add a cloth simulation modifier with higher collision quality and add sculpted wrinkles to the base mesh."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "The aircraft in V2 lacks the weathered, metallic texture and grime of the reference.",
+      "concrete_fix": "Add a grunge/dirt procedural shader layer to the aircraft hull and increase the metallic/roughness variance."
+    }
+  ],
+  "biggest_blocker_to_10": "The lighting and material surface quality are fundamentally different; the reference feels like a cinematic shot, while V2 feels like a raw, un-composited 3D viewport render.",
+  "objective_metrics": {
+    "ssim": 0.1815,
+    "palette_delta_e": 2.15,
+    "pixel_mean_delta_e": 18.27,
+    "region_delta_e": {
+      "sky": 7.95,
+      "mid_hero": 3.48,
+      "ground": 10.37
+    }
+  }
+}

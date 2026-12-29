@@ -1,0 +1,46 @@
+{
+  "overall_score": 4.2,
+  "axes": {
+    "character_model_face": 4.5,
+    "layers_costume": 3.8,
+    "cloth_physics": 3.0,
+    "materials_textures": 3.5,
+    "lighting_grade": 3.2,
+    "camera_lens": 4.0,
+    "composition": 5.5,
+    "environment_props": 3.5
+  },
+  "remaining_differences": [
+    {
+      "axis": "lighting_grade",
+      "gap": "Reference is high-contrast warm daylight; clone is flat, cool, and overcast.",
+      "concrete_fix": "Increase Sun lamp intensity, shift color temperature to 5500K, and add a high-contrast LUT."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "Clone lacks the weathered, gritty texture and specular highlights of the reference plane and ground.",
+      "concrete_fix": "Apply procedural grunge masks to the plane and increase ground displacement with a mud/puddle shader."
+    },
+    {
+      "axis": "character_model_face",
+      "gap": "Facial features are too thin and lack the bold, hand-drawn outline weight of the original.",
+      "concrete_fix": "Increase Grease Pencil line thickness and adjust the mouth/eye mesh for sharper, more expressive curves."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "Background trees and plane orientation do not match the perspective or density of the reference.",
+      "concrete_fix": "Rotate plane model 15 degrees clockwise and replace background trees with denser, varied conifer assets."
+    }
+  ],
+  "biggest_blocker_to_10": "The lack of atmospheric lighting contrast and the clean, 'CG' look of the materials compared to the gritty, high-energy reference.",
+  "objective_metrics": {
+    "ssim": 0.2321,
+    "palette_delta_e": 3.55,
+    "pixel_mean_delta_e": 22.53,
+    "region_delta_e": {
+      "sky": 12.14,
+      "mid_hero": 7.4,
+      "ground": 15.92
+    }
+  }
+}

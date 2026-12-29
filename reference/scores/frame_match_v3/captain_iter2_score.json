@@ -1,0 +1,47 @@
+{
+  "overall_score": 3.5,
+  "axes": {
+    "character_model_face": 2,
+    "layers_costume": 2,
+    "cloth_physics": 1,
+    "materials_textures": 3,
+    "lighting_grade": 4,
+    "camera_lens": 5,
+    "composition": 6,
+    "environment_props": 7
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "The character is rendered as a flat black silhouette with no facial features or textures.",
+      "concrete_fix": "Enable shader nodes for the character mesh; apply diffuse/albedo textures and ensure the face geometry is properly lit and not occluded by a shadow pass or black material override."
+    },
+    {
+      "axis": "layers_costume",
+      "gap": "Missing all clothing details, colors, and textures on the character model.",
+      "concrete_fix": "Apply the blue uniform texture map and ensure the scarf geometry is visible and textured rather than merged into a single black silhouette."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "The character is receiving zero light contribution compared to the reference, creating a 'black hole' effect.",
+      "concrete_fix": "Check light linking settings; ensure the character is not excluded from the scene's primary light sources (HDRI/Sun) and check for inverted normals or incorrect material emission settings."
+    }
+  ],
+  "biggest_blocker_to_10": "The character model is completely untextured and unlit, appearing as a black silhouette, which destroys the visual continuity of the scene.",
+  "objective_metrics": {
+    "ssim": 0.0791,
+    "palette_delta_e": 14.98,
+    "pixel_mean_delta_e": 24.59,
+    "region_delta_e": {
+      "sky": 16.4,
+      "mid_hero": 16.35,
+      "ground": 12.49
+    },
+    "lum_p05_p50_p95": [
+      6.0,
+      68.0,
+      181.0
+    ],
+    "fft_hf_mid": 0.271
+  }
+}

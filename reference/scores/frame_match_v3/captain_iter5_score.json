@@ -1,0 +1,52 @@
+{
+  "overall_score": 4.5,
+  "axes": {
+    "character_model_face": 5,
+    "layers_costume": 6,
+    "cloth_physics": 3,
+    "materials_textures": 4,
+    "lighting_grade": 4,
+    "camera_lens": 5,
+    "composition": 6,
+    "environment_props": 5
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "The face proportions are too wide and the expression lacks the specific 'PulpSnip' stylized curvature and shading depth.",
+      "concrete_fix": "Adjust mesh topology to match the narrower, more rounded head shape; refine the mouth/eye texture to include the specific soft-shadow gradients seen in the reference."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "The scene is too flat and lacks the high-contrast, slightly desaturated cinematic film look of the reference.",
+      "concrete_fix": "Implement a more aggressive HDRI setup with a stronger directional sun light; apply a post-process color grade to crush blacks and desaturate mid-tones."
+    },
+    {
+      "axis": "cloth_physics",
+      "gap": "The scarf is static and lacks the dynamic, wind-blown volume present in the reference.",
+      "concrete_fix": "Apply a cloth simulation modifier with a wind force field to create the characteristic flutter and volume."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "The plane texture is too clean and lacks the weathered, matte-finish look of the reference.",
+      "concrete_fix": "Add a grunge/dirt map overlay to the plane's diffuse channel and reduce the specular/roughness values to achieve a flatter, non-metallic look."
+    }
+  ],
+  "biggest_blocker_to_10": "The lack of dynamic character animation and the 'clean' digital look of the environment compared to the gritty, filmic, and motion-blurred aesthetic of the reference.",
+  "objective_metrics": {
+    "ssim": 0.1953,
+    "palette_delta_e": 11.29,
+    "pixel_mean_delta_e": 20.71,
+    "region_delta_e": {
+      "sky": 11.99,
+      "mid_hero": 12.85,
+      "ground": 13.2
+    },
+    "lum_p05_p50_p95": [
+      13.0,
+      77.0,
+      187.0
+    ],
+    "fft_hf_mid": 0.2618
+  }
+}

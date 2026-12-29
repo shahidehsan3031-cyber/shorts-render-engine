@@ -1,0 +1,36 @@
+{
+  "overall_score": 4.2,
+  "axes": {
+    "character_model_face": 3.5,
+    "layers_costume": 4.0,
+    "cloth_physics": 3.0,
+    "materials_textures": 3.2,
+    "lighting_grade": 3.8,
+    "camera_lens": 4.1,
+    "composition": 3.9,
+    "environment_props": 4.3
+  },
+  "remaining_differences": [
+    {
+      "axis": "composition",
+      "gap": "Clone uses high-angle perspective; reference is low-angle looking up.",
+      "concrete_blender_fix": "Lower camera Z-height and rotate upward to match plane's underbelly view."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "Clone is clean/flat; reference has heavy weathering and painted decals.",
+      "concrete_blender_fix": "Mix Noise/Musgrave textures into Roughness/BaseColor; replace 3D text with UV-mapped decals."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Clone is overly saturated teal; reference is desaturated, overcast, and motion-blurred.",
+      "concrete_blender_fix": "Enable EEVEE/Cycles Motion Blur; use a grey HDRI and lower saturation in Color Management."
+    },
+    {
+      "axis": "character_model_face",
+      "gap": "Clone uses 3D geometry for eyes; reference uses 2D line-art style.",
+      "concrete_blender_fix": "Apply a Grease Pencil object or a flat texture with Alpha for the facial features."
+    }
+  ],
+  "biggest_blocker_to_10": "Fundamental mismatch in camera perspective and lack of procedural weathering/motion blur."
+}

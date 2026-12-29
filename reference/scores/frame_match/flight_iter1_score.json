@@ -1,0 +1,36 @@
+{
+  "overall_score": 4.2,
+  "axes": {
+    "character_model_face": 4,
+    "layers_costume": 4,
+    "cloth_physics": 3,
+    "materials_textures": 3,
+    "lighting_grade": 3,
+    "camera_lens": 3,
+    "composition": 4,
+    "environment_props": 4
+  },
+  "remaining_differences": [
+    {
+      "axis": "materials_textures",
+      "gap": "Clone lacks heavy weathering, scratches, and painterly grime seen on the fuselage.",
+      "concrete_blender_fix": "Mix a grunge texture with the base green using an AO or Pointiness mask for edge wear."
+    },
+    {
+      "axis": "camera_lens",
+      "gap": "Missing aggressive Dutch angle and high-speed motion blur.",
+      "concrete_blender_fix": "Rotate camera on local Z-axis and enable Motion Blur in Render Properties."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Reference has a moody teal tint and atmospheric depth; clone is flat and neutral.",
+      "concrete_blender_fix": "Add a Volume Scatter node to the World shader and use a teal-grey color grade."
+    },
+    {
+      "axis": "composition",
+      "gap": "Plane orientation and scale relative to frame are inverted compared to reference.",
+      "concrete_blender_fix": "Re-position plane to enter from top-right and scale up to fill more foreground space."
+    }
+  ],
+  "biggest_blocker_to_10": "The absence of texture weathering and cinematic motion blur destroys the sense of speed and grit."
+}

@@ -1,0 +1,31 @@
+{
+  "overall_score": 4.2,
+  "axes": {
+    "character_model_face": 3.0,
+    "layers_costume": 3.0,
+    "cloth_physics": 3.0,
+    "materials_textures": 3.5,
+    "lighting_grade": 4.0,
+    "camera_lens": 5.5,
+    "composition": 6.0,
+    "environment_props": 3.5
+  },
+  "remaining_differences": [
+    {
+      "axis": "Materials/Textures",
+      "gap": "Flat grey shaders vs detailed snowy terrain and metallic missile surfaces.",
+      "concrete_blender_fix": "Apply PBR snow textures with displacement and metallic shaders to the projectile."
+    },
+    {
+      "axis": "Lighting/Atmosphere",
+      "gap": "Uniform grey fog vs directional sunlight and atmospheric scattering.",
+      "concrete_blender_fix": "Enable Volumetric Lighting in EEVEE/Cycles and add a warm Sun Light at a low angle."
+    },
+    {
+      "axis": "VFX/Explosion",
+      "gap": "Solid spheres vs volumetric fire and smoke trails.",
+      "concrete_blender_fix": "Replace sphere particles with a VDB volume or a Principled Volume shader with high emission."
+    }
+  ],
+  "biggest_blocker_to_10": "The total absence of volumetric fire effects and high-fidelity environment assets."
+}

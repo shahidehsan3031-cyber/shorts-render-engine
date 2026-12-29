@@ -1,0 +1,36 @@
+{
+  "overall_score": 4.2,
+  "axes": {
+    "character_model_face": 4,
+    "layers_costume": 5,
+    "cloth_physics": 3,
+    "materials_textures": 3,
+    "lighting_grade": 4,
+    "camera_lens": 5,
+    "composition": 6,
+    "environment_props": 3
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "Face features are 3D geometry instead of 2D-style textures.",
+      "concrete_blender_fix": "Replace facial mesh with flat planes using Alpha-mapped textures or Grease Pencil."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "Trees are low-poly cones; plane lacks decals and complex silhouette.",
+      "concrete_blender_fix": "Use particle system for pine needles; add 'W' logo and rivets via Texture Paint."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Lighting is too warm and high-contrast compared to overcast reference.",
+      "concrete_blender_fix": "Switch to an overcast HDRI; lower saturation and increase blue midtones in Color Management."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "Surfaces are too glossy and clean; lacks painterly grit.",
+      "concrete_blender_fix": "Add Noise Texture to Roughness and Bump nodes; reduce Specular on all materials."
+    }
+  ],
+  "biggest_blocker_to_10": "The stylistic mismatch between the realistic/painterly reference and the clean, low-poly aesthetic of the clone."
+}

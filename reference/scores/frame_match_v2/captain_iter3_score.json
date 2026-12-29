@@ -1,0 +1,46 @@
+{
+  "overall_score": 5.2,
+  "axes": {
+    "character_model_face": 6,
+    "layers_costume": 6,
+    "cloth_physics": 4,
+    "materials_textures": 5,
+    "lighting_grade": 4,
+    "camera_lens": 6,
+    "composition": 6,
+    "environment_props": 5
+  },
+  "remaining_differences": [
+    {
+      "axis": "lighting_grade",
+      "gap": "Reference is overcast and moody; clone is too bright and high-contrast.",
+      "concrete_fix": "Swap HDRI to a stormy/cloudy sky and desaturate the global color grade."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "Plane and ground lack the heavy weathering and mud detail of the reference.",
+      "concrete_fix": "Add procedural grime layers to the plane and increase displacement on the ground texture."
+    },
+    {
+      "axis": "character_model_face",
+      "gap": "Line weight on facial features is too thin compared to the bold reference strokes.",
+      "concrete_fix": "Increase the thickness and darkness of the eye and mouth texture/mesh lines."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "Propeller blades are the wrong color and background trees are too sparse.",
+      "concrete_fix": "Recolor propellers to dark charcoal and increase tree density with fog cards."
+    }
+  ],
+  "biggest_blocker_to_10": "The lack of atmospheric integration and the clean, CG-look of the lighting compared to the gritty, overcast reference.",
+  "objective_metrics": {
+    "ssim": 0.1522,
+    "palette_delta_e": 4.39,
+    "pixel_mean_delta_e": 18.01,
+    "region_delta_e": {
+      "sky": 8.68,
+      "mid_hero": 2.59,
+      "ground": 5.77
+    }
+  }
+}

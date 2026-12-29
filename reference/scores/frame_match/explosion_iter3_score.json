@@ -1,0 +1,31 @@
+{
+  "overall_score": 4.2,
+  "axes": {
+    "character_model_face": 3,
+    "layers_costume": 3,
+    "cloth_physics": 3,
+    "materials_textures": 3,
+    "lighting_grade": 4,
+    "camera_lens": 5,
+    "composition": 6,
+    "environment_props": 3
+  },
+  "remaining_differences": [
+    {
+      "axis": "VFX/Fire",
+      "gap": "Missing volumetric fire trail and emission intensity",
+      "concrete_blender_fix": "Implement Mantaflow fire simulation with high density and Blackbody Intensity in Shader Editor"
+    },
+    {
+      "axis": "Environment",
+      "gap": "Low-poly geometry and flat ground textures vs detailed snow",
+      "concrete_blender_fix": "Replace cones with high-res tree assets and apply PBR snow materials with displacement"
+    },
+    {
+      "axis": "Atmospherics",
+      "gap": "Uniform grey fog lacks the blue-tinted depth and scattering",
+      "concrete_blender_fix": "Add Volume Scatter node to World shader with anisotropy set to 0.7 and blue-grey tint"
+    }
+  ],
+  "biggest_blocker_to_10": "Complete absence of volumetric fire/smoke and low-fidelity environment assets."
+}

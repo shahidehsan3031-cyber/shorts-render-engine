@@ -1,0 +1,46 @@
+{
+  "overall_score": 4.5,
+  "axes": {
+    "character_model_face": 6,
+    "layers_costume": 5,
+    "cloth_physics": 3,
+    "materials_textures": 4,
+    "lighting_grade": 4,
+    "camera_lens": 5,
+    "composition": 7,
+    "environment_props": 3
+  },
+  "remaining_differences": [
+    {
+      "axis": "environment_props",
+      "gap": "The reference features a high-fidelity, photorealistic forest and airfield; the clone uses low-poly, stylized assets.",
+      "concrete_fix": "Replace low-poly trees with high-fidelity photogrammetry assets and add realistic ground debris/grass scattering."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "The reference plane has realistic metallic wear, panel lines, and weathering; the clone is flat and plastic-like.",
+      "concrete_fix": "Apply PBR metal shaders with procedural grunge maps, surface imperfections, and normal maps for panel lines."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "The reference has complex global illumination and soft ambient occlusion; the clone is flatly lit with harsh shadows.",
+      "concrete_fix": "Implement an HDRI environment map matching the overcast sky and add a subtle bounce light to lift the shadows."
+    },
+    {
+      "axis": "cloth_physics",
+      "gap": "The reference scarf has dynamic motion and volume; the clone scarf is static and lacks thickness.",
+      "concrete_fix": "Add a cloth simulation modifier to the scarf with wind force fields to match the reference's motion."
+    }
+  ],
+  "biggest_blocker_to_10": "The massive disparity between the photorealistic environment of the reference and the low-poly, stylized environment of the clone creates a fundamental mismatch in visual language.",
+  "objective_metrics": {
+    "ssim": 0.165,
+    "palette_delta_e": 6.15,
+    "pixel_mean_delta_e": 18.72,
+    "region_delta_e": {
+      "sky": 9.21,
+      "mid_hero": 3.84,
+      "ground": 13.39
+    }
+  }
+}

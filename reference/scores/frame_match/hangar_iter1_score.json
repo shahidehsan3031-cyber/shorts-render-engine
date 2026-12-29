@@ -1,0 +1,36 @@
+{
+  "overall_score": 4.0,
+  "axes": {
+    "character_model_face": 3,
+    "layers_costume": 3,
+    "cloth_physics": 3,
+    "materials_textures": 3,
+    "lighting_grade": 3,
+    "camera_lens": 4,
+    "composition": 5,
+    "environment_props": 3
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "Face is a blank white sphere lacking all 2D features and goggles.",
+      "concrete_blender_fix": "UV unwrap head and apply 2D texture; model goggle mesh with glass BSDF."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Flat, neutral lighting lacks the warm, high-contrast sunlight and deep shadows.",
+      "concrete_blender_fix": "Add a Sun light with 4500K temperature and enable contact shadows in EEVEE/Cycles."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "Background trees are primitive cones; hangar structure is missing detail.",
+      "concrete_blender_fix": "Replace cones with alpha-masked tree planes and add wooden beam geometry to the ceiling."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "Materials are flat colors without the painterly, weathered texture of the reference.",
+      "concrete_blender_fix": "Apply noise-driven roughness maps and hand-painted diffuse textures to all meshes."
+    }
+  ],
+  "biggest_blocker_to_10": "The total absence of character facial features and the use of primitive placeholder geometry for the environment."
+}

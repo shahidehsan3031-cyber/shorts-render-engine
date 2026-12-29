@@ -1,0 +1,46 @@
+{
+  "overall_score": 4.5,
+  "axes": {
+    "character_model_face": 4,
+    "layers_costume": 4,
+    "cloth_physics": 3,
+    "materials_textures": 4,
+    "lighting_grade": 4,
+    "camera_lens": 5,
+    "composition": 6,
+    "environment_props": 4
+  },
+  "remaining_differences": [
+    {
+      "axis": "materials_textures",
+      "gap": "Clone plane and ground lack the heavy weathering and mud saturation of the reference.",
+      "concrete_fix": "Apply procedural grunge masks to plane and increase specular/displacement on ground for wet mud look."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Reference has a cool, overcast atmospheric haze; clone is too warm and sharp.",
+      "concrete_fix": "Add a Volume Scatter node for depth and shift color balance toward blue/cyan in compositor."
+    },
+    {
+      "axis": "character_model_face",
+      "gap": "Clone face lacks the hand-drawn line weight and specific eye/mouth proportions.",
+      "concrete_fix": "Use Grease Pencil for thicker, tapered outlines and adjust UV mapping for wider mouth."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "Background trees are too distinct and lack the motion/atmospheric blur of the original.",
+      "concrete_fix": "Increase camera Depth of Field and add a mist pass to push trees into the background."
+    }
+  ],
+  "biggest_blocker_to_10": "The lack of surface grime and atmospheric integration makes the clone look like a clean 3D render rather than a stylized film composite.",
+  "objective_metrics": {
+    "ssim": 0.1245,
+    "palette_delta_e": 4.65,
+    "pixel_mean_delta_e": 18.51,
+    "region_delta_e": {
+      "sky": 8.95,
+      "mid_hero": 3.59,
+      "ground": 5.53
+    }
+  }
+}

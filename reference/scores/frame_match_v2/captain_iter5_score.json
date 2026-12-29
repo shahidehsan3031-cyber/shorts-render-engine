@@ -1,0 +1,46 @@
+{
+  "overall_score": 5.8,
+  "axes": {
+    "character_model_face": 5,
+    "layers_costume": 5,
+    "cloth_physics": 4,
+    "materials_textures": 4,
+    "lighting_grade": 5,
+    "camera_lens": 4,
+    "composition": 6,
+    "environment_props": 5
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "Face features are too thin and clean compared to the bold, thick-lined reference.",
+      "concrete_fix": "Increase grease pencil stroke thickness and adjust UV map for wider mouth and eyes."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Clone is overly bright and saturated; reference is muted and overcast.",
+      "concrete_fix": "Lower exposure, desaturate blues, and use a more diffuse HDRI for softer shadows."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "Ground lacks mud displacement and plane angle is too horizontal.",
+      "concrete_fix": "Apply high-res displacement map to ground and rotate plane mesh on Y-axis."
+    },
+    {
+      "axis": "camera_lens",
+      "gap": "Clone is too sharp; reference has heavy motion blur and lower resolution artifacts.",
+      "concrete_fix": "Enable motion blur in Cycles and add a slight Gaussian blur in compositing."
+    }
+  ],
+  "biggest_blocker_to_10": "The clean, digital look of the materials and lighting lacks the gritty, low-fidelity aesthetic of the reference.",
+  "objective_metrics": {
+    "ssim": 0.1515,
+    "palette_delta_e": 3.01,
+    "pixel_mean_delta_e": 17.73,
+    "region_delta_e": {
+      "sky": 8.1,
+      "mid_hero": 2.09,
+      "ground": 4.76
+    }
+  }
+}

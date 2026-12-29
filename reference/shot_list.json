@@ -1,0 +1,727 @@
+{
+  "title": "The Paper Kite vs. Heavy Armor",
+  "total_duration_s": 74.1,
+  "overall_style": {
+    "character_design": "White stickman base with oversized 3D heads. Layered clothing includes aviator jackets, scarves with cloth physics, and goggles. Expressive facial features (eyes/mouth) are 2D textures on 3D meshes.",
+    "outline_and_shading": "Cel-shaded with thick black internal and external outlines. Flat color palettes with minimal soft-edge gradients for depth.",
+    "color_grade": "Desaturated, vintage war-film aesthetic. High contrast with warm highlights in hangar and cool, foggy blues for combat.",
+    "audio_and_voice": "Energetic male narration. Orchestral cinematic score. Punchy SFX for engine hums, rocket launches, and VDB-style explosions.",
+    "caption_style": "Dynamic, centered bold sans-serif text. Yellow and white color scheme with black drop shadows."
+  },
+  "full_transcript": [
+    {
+      "start_s": 0.0,
+      "end_s": 2.8,
+      "text": "Fed up with flying an unarmed wooden and fabric spotter plane,"
+    },
+    {
+      "start_s": 2.8,
+      "end_s": 5.2,
+      "text": "a daring army pilot bolts six infantry bazooka tubes straight onto his wing struts"
+    },
+    {
+      "start_s": 5.2,
+      "end_s": 8.8,
+      "text": "and wires the triggers into his cockpit."
+    },
+    {
+      "start_s": 8.8,
+      "end_s": 11.5,
+      "text": "Across the muddy airstrip, a sleek fighter wing captain taps his shiny aluminum warplane"
+    },
+    {
+      "start_s": 11.5,
+      "end_s": 14.5,
+      "text": "and bursts out laughing."
+    },
+    {
+      "start_s": 14.5,
+      "end_s": 18.8,
+      "text": "Put down the toolbox, Paper Kite! You're flying a canvas toy, not a warplane."
+    },
+    {
+      "start_s": 18.8,
+      "end_s": 22.5,
+      "text": "Hours later, heavy enemy armor rumbles down a foggy French road,"
+    },
+    {
+      "start_s": 22.5,
+      "end_s": 24.8,
+      "text": "while thick low clouds trap all the big fighters on the ground."
+    },
+    {
+      "start_s": 24.8,
+      "end_s": 27.8,
+      "text": "Paper Kite cranks his tiny propeller,"
+    },
+    {
+      "start_s": 27.8,
+      "end_s": 30.5,
+      "text": "leaps into the mist, and dives straight down to treetop height."
+    },
+    {
+      "start_s": 30.5,
+      "end_s": 34.1,
+      "text": "Turn around, Paper Kite! You don't stand a chance out there!"
+    },
+    {
+      "start_s": 34.1,
+      "end_s": 38.5,
+      "text": "Ignoring the radio, he swoops out of the fog right over the convoy and flips his cockpit switches."
+    },
+    {
+      "start_s": 38.5,
+      "end_s": 41.2,
+      "text": "Boom! Blasting rockets straight onto the lead tank"
+    },
+    {
+      "start_s": 41.2,
+      "end_s": 44.0,
+      "text": "and sending the startled crew scrambling for cover."
+    },
+    {
+      "start_s": 44.0,
+      "end_s": 46.8,
+      "text": "He banks hard, loops back through the clouds, and unleashes another volley."
+    },
+    {
+      "start_s": 46.8,
+      "end_s": 50.5,
+      "text": "Bang! Knocking out tank after tank down the narrow road."
+    },
+    {
+      "start_s": 50.5,
+      "end_s": 54.0,
+      "text": "Battle tanks pack thick steel on the front but thin armor on top,"
+    },
+    {
+      "start_s": 54.0,
+      "end_s": 57.5,
+      "text": "and flying slow and low let a flimsy scout plane strike straight down from overhead"
+    },
+    {
+      "start_s": 57.5,
+      "end_s": 60.5,
+      "text": "where heavy tank turrets couldn't even point high enough to fire back."
+    },
+    {
+      "start_s": 60.5,
+      "end_s": 64.5,
+      "text": "Wait, did that canvas plane just stop an entire armored column?"
+    },
+    {
+      "start_s": 64.5,
+      "end_s": 67.8,
+      "text": "Paper Kite bounces back onto the muddy grass strip without a scratch,"
+    },
+    {
+      "start_s": 67.8,
+      "end_s": 70.5,
+      "text": "casually sliding fresh rockets into his wing tubes"
+    },
+    {
+      "start_s": 70.5,
+      "end_s": 74.1,
+      "text": "as the grounded fighter pilots rush over staring in total shock."
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": 1,
+      "start_s": 0.0,
+      "end_s": 2.8,
+      "duration_s": 2.8,
+      "camera": {
+        "lens_mm": 28,
+        "angle": "Medium low",
+        "movement": "Static"
+      },
+      "environment": "Dimly lit wooden hangar with straw-filled crates.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Aviator jacket",
+          "hair_headgear": "Helmet and goggles",
+          "expression": "Determined"
+        }
+      ],
+      "actions": "Pilot lifts a bazooka tube over a crate.",
+      "physics_events": "Bazooka weight affects pilot's posture; straw particles.",
+      "lighting": "Warm, directional hangar light.",
+      "color_grade": "Sepia-toned warm.",
+      "audio_sfx": "Ambient hangar noise.",
+      "text_overlay": "WITH FLYING"
+    },
+    {
+      "shot_id": 2,
+      "start_s": 2.8,
+      "end_s": 5.2,
+      "duration_s": 2.4,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Close-up",
+        "movement": "Pan"
+      },
+      "environment": "Hangar interior, plane wing.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Aviator jacket",
+          "hair_headgear": "Helmet",
+          "expression": "Focused"
+        }
+      ],
+      "actions": "Bolting bazooka tubes to the wing struts.",
+      "physics_events": "Metal-on-metal friction; wrench rotation.",
+      "lighting": "High contrast shadows.",
+      "color_grade": "Warm.",
+      "audio_sfx": "Metallic clinking.",
+      "text_overlay": "BAZOOKA TUBES"
+    },
+    {
+      "shot_id": 3,
+      "start_s": 5.2,
+      "end_s": 8.8,
+      "duration_s": 3.6,
+      "camera": {
+        "lens_mm": 24,
+        "angle": "Cockpit POV",
+        "movement": "Vibration"
+      },
+      "environment": "Cockpit of 'Paper Kite' plane.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Jacket",
+          "hair_headgear": "Goggles down",
+          "expression": "Smirking"
+        }
+      ],
+      "actions": "Pilot checks wiring and triggers.",
+      "physics_events": "Engine vibration; wire tension.",
+      "lighting": "Natural light through cockpit glass.",
+      "color_grade": "Warm.",
+      "audio_sfx": "Low engine idle.",
+      "text_overlay": "INTO HIS COCKPIT"
+    },
+    {
+      "shot_id": 4,
+      "start_s": 8.8,
+      "end_s": 11.5,
+      "duration_s": 2.7,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Medium",
+        "movement": "Static"
+      },
+      "environment": "Muddy airstrip, blue fighter plane.",
+      "characters": [
+        {
+          "name": "Captain",
+          "body": "Stickman",
+          "clothes_layers": "Blue uniform, scarf",
+          "hair_headgear": "Black hair, mustache",
+          "expression": "Arrogant"
+        }
+      ],
+      "actions": "Captain taps the side of his shiny plane.",
+      "physics_events": "Scarf sway; mud surface reflections.",
+      "lighting": "Overcast daylight.",
+      "color_grade": "Cooler, desaturated.",
+      "audio_sfx": "Metallic tap.",
+      "text_overlay": "SHINY ALUMINUM"
+    },
+    {
+      "shot_id": 5,
+      "start_s": 11.5,
+      "end_s": 14.5,
+      "duration_s": 3.0,
+      "camera": {
+        "lens_mm": 50,
+        "angle": "Close-up",
+        "movement": "Slight zoom"
+      },
+      "environment": "Airstrip.",
+      "characters": [
+        {
+          "name": "Captain",
+          "body": "Stickman",
+          "clothes_layers": "Blue uniform",
+          "hair_headgear": "Mustache",
+          "expression": "Laughing"
+        }
+      ],
+      "actions": "Captain laughs hysterically.",
+      "physics_events": "Shoulder movement; scarf flutter.",
+      "lighting": "Flat daylight.",
+      "color_grade": "Cool.",
+      "audio_sfx": "Laughter.",
+      "text_overlay": "LAUGHING"
+    },
+    {
+      "shot_id": 6,
+      "start_s": 14.5,
+      "end_s": 18.8,
+      "duration_s": 4.3,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Medium wide",
+        "movement": "Static"
+      },
+      "environment": "Airstrip with hangar in background.",
+      "characters": [
+        {
+          "name": "Captain",
+          "body": "Stickman",
+          "clothes_layers": "Blue uniform",
+          "hair_headgear": "Mustache",
+          "expression": "Mocking"
+        }
+      ],
+      "actions": "Captain points at the Paper Kite plane.",
+      "physics_events": "Wind blowing through hair/scarf.",
+      "lighting": "Flat daylight.",
+      "color_grade": "Cool.",
+      "audio_sfx": "Wind ambiance.",
+      "text_overlay": "CANVAS TOY"
+    },
+    {
+      "shot_id": 7,
+      "start_s": 18.8,
+      "end_s": 22.5,
+      "duration_s": 3.7,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Low angle",
+        "movement": "Tracking"
+      },
+      "environment": "Foggy French road with trees.",
+      "characters": [
+        {
+          "name": "Enemy Tanker",
+          "body": "Stickman",
+          "clothes_layers": "Grey uniform",
+          "hair_headgear": "Helmet",
+          "expression": "Stern"
+        }
+      ],
+      "actions": "Tanks rumble through thick fog.",
+      "physics_events": "Tank tread rotation; mud displacement; fog volume.",
+      "lighting": "Muted, diffused fog light.",
+      "color_grade": "Grey/Blue.",
+      "audio_sfx": "Heavy tank engine; tread clanking.",
+      "text_overlay": "FRENCH ROAD"
+    },
+    {
+      "shot_id": 8,
+      "start_s": 22.5,
+      "end_s": 24.8,
+      "duration_s": 2.3,
+      "camera": {
+        "lens_mm": 28,
+        "angle": "Medium",
+        "movement": "Static"
+      },
+      "environment": "Foggy airstrip.",
+      "characters": [
+        {
+          "name": "Captain",
+          "body": "Stickman",
+          "clothes_layers": "Blue uniform",
+          "hair_headgear": "Mustache",
+          "expression": "Frustrated"
+        }
+      ],
+      "actions": "Captain and crew stand by grounded planes.",
+      "physics_events": "Fog particles.",
+      "lighting": "Dim, diffused.",
+      "color_grade": "Grey.",
+      "audio_sfx": "Distant thunder.",
+      "text_overlay": "ON THE GROUND"
+    },
+    {
+      "shot_id": 9,
+      "start_s": 24.8,
+      "end_s": 27.8,
+      "duration_s": 3.0,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Close-up",
+        "movement": "Static"
+      },
+      "environment": "Foggy airstrip.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Aviator jacket",
+          "hair_headgear": "Helmet",
+          "expression": "Strained"
+        }
+      ],
+      "actions": "Pilot hand-cranks the wooden propeller.",
+      "physics_events": "Propeller inertia; engine kickback.",
+      "lighting": "Diffused fog light.",
+      "color_grade": "Grey/Green.",
+      "audio_sfx": "Engine sputtering to life.",
+      "text_overlay": "TINY PROPELLER"
+    },
+    {
+      "shot_id": 10,
+      "start_s": 27.8,
+      "end_s": 30.5,
+      "duration_s": 2.7,
+      "camera": {
+        "lens_mm": 28,
+        "angle": "Follow shot",
+        "movement": "Fast tracking"
+      },
+      "environment": "Foggy forest/road.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Jacket",
+          "hair_headgear": "Helmet",
+          "expression": "Excited"
+        }
+      ],
+      "actions": "Plane takes off and dives into the mist.",
+      "physics_events": "Propeller blur; wing lift; fog turbulence.",
+      "lighting": "Low visibility.",
+      "color_grade": "Grey.",
+      "audio_sfx": "High-pitched engine whine.",
+      "text_overlay": "TREETOP HEIGHT"
+    },
+    {
+      "shot_id": 11,
+      "start_s": 30.5,
+      "end_s": 34.1,
+      "duration_s": 3.6,
+      "camera": {
+        "lens_mm": 50,
+        "angle": "Medium",
+        "movement": "Static"
+      },
+      "environment": "Airstrip.",
+      "characters": [
+        {
+          "name": "Captain",
+          "body": "Stickman",
+          "clothes_layers": "Blue uniform",
+          "hair_headgear": "Mustache",
+          "expression": "Shouting"
+        }
+      ],
+      "actions": "Captain shouts into a radio microphone.",
+      "physics_events": "Microphone cord sway.",
+      "lighting": "Flat, foggy.",
+      "color_grade": "Grey.",
+      "audio_sfx": "Radio static.",
+      "text_overlay": "OUT THERE!"
+    },
+    {
+      "shot_id": 12,
+      "start_s": 34.1,
+      "end_s": 38.5,
+      "duration_s": 4.4,
+      "camera": {
+        "lens_mm": 24,
+        "angle": "Side profile",
+        "movement": "Tracking"
+      },
+      "environment": "Foggy sky over road.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Jacket",
+          "hair_headgear": "Helmet",
+          "expression": "Focused"
+        }
+      ],
+      "actions": "Pilot flips switches in the cockpit.",
+      "physics_events": "Switch click; plane banking physics.",
+      "lighting": "Flickering cockpit light.",
+      "color_grade": "Grey/Blue.",
+      "audio_sfx": "Switch clicks; wind rush.",
+      "text_overlay": "COCKPIT SWITCHES"
+    },
+    {
+      "shot_id": 13,
+      "start_s": 38.5,
+      "end_s": 41.2,
+      "duration_s": 2.7,
+      "camera": {
+        "lens_mm": 28,
+        "angle": "Frontal",
+        "movement": "Static"
+      },
+      "environment": "Foggy road.",
+      "characters": [],
+      "actions": "Bazookas fire rockets from the wings.",
+      "physics_events": "Rocket propulsion; smoke trails; plane recoil.",
+      "lighting": "Bright orange muzzle flashes.",
+      "color_grade": "High contrast.",
+      "audio_sfx": "Rocket 'whoosh' and explosion.",
+      "text_overlay": "BOOM!"
+    },
+    {
+      "shot_id": 14,
+      "start_s": 41.2,
+      "end_s": 44.0,
+      "duration_s": 2.8,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Medium",
+        "movement": "Handheld shake"
+      },
+      "environment": "Roadside.",
+      "characters": [
+        {
+          "name": "Enemy Tankers",
+          "body": "Stickman",
+          "clothes_layers": "Grey uniform",
+          "hair_headgear": "Helmets",
+          "expression": "Panicked"
+        }
+      ],
+      "actions": "Tank crew jumps out of the burning tank.",
+      "physics_events": "Fire simulation; gravity on falling characters.",
+      "lighting": "Orange fire glow.",
+      "color_grade": "Warm/Grey mix.",
+      "audio_sfx": "Burning crackle; shouting.",
+      "text_overlay": "FOR COVER"
+    },
+    {
+      "shot_id": 15,
+      "start_s": 44.0,
+      "end_s": 46.8,
+      "duration_s": 2.8,
+      "camera": {
+        "lens_mm": 24,
+        "angle": "Wide",
+        "movement": "Arc shot"
+      },
+      "environment": "Foggy sky.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Jacket",
+          "hair_headgear": "Helmet",
+          "expression": "Grinning"
+        }
+      ],
+      "actions": "Plane performs a hard bank and loop.",
+      "physics_events": "Centrifugal force on pilot; wing tip trails.",
+      "lighting": "Sun breaking through fog.",
+      "color_grade": "Golden hour tint.",
+      "audio_sfx": "Engine roar.",
+      "text_overlay": "ANOTHER VOLLEY"
+    },
+    {
+      "shot_id": 16,
+      "start_s": 46.8,
+      "end_s": 50.5,
+      "duration_s": 3.7,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "High angle",
+        "movement": "Static"
+      },
+      "environment": "Convoy road.",
+      "characters": [],
+      "actions": "Multiple tanks explode in sequence.",
+      "physics_events": "VDB explosions; debris flying; shockwaves.",
+      "lighting": "Multiple bright fire sources.",
+      "color_grade": "Vibrant orange/black.",
+      "audio_sfx": "Rapid explosions.",
+      "text_overlay": "BANG!"
+    },
+    {
+      "shot_id": 17,
+      "start_s": 50.5,
+      "end_s": 54.0,
+      "duration_s": 3.5,
+      "camera": {
+        "lens_mm": 50,
+        "angle": "Flat",
+        "movement": "Static"
+      },
+      "environment": "Whiteboard/Diagram background.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Jacket",
+          "hair_headgear": "Helmet",
+          "expression": "Educational"
+        }
+      ],
+      "actions": "Pilot points to a tank diagram with a stick.",
+      "physics_events": "Stick flex.",
+      "lighting": "Bright, even studio lighting.",
+      "color_grade": "Clean white.",
+      "audio_sfx": "Pointer tap.",
+      "text_overlay": "THIN ARMOR"
+    },
+    {
+      "shot_id": 18,
+      "start_s": 54.0,
+      "end_s": 57.5,
+      "duration_s": 3.5,
+      "camera": {
+        "lens_mm": 50,
+        "angle": "Flat",
+        "movement": "Static"
+      },
+      "environment": "Diagram background.",
+      "characters": [],
+      "actions": "Animated plane icon strikes top of tank icon.",
+      "physics_events": "2D-style particle sparks.",
+      "lighting": "Even.",
+      "color_grade": "Clean.",
+      "audio_sfx": "Ding sound.",
+      "text_overlay": "STRAIGHT DOWN"
+    },
+    {
+      "shot_id": 19,
+      "start_s": 57.5,
+      "end_s": 60.5,
+      "duration_s": 3.0,
+      "camera": {
+        "lens_mm": 50,
+        "angle": "Flat",
+        "movement": "Static"
+      },
+      "environment": "Diagram background.",
+      "characters": [],
+      "actions": "Tank turret icon tries to aim up but hits a limit.",
+      "physics_events": "Mechanical stop bounce.",
+      "lighting": "Even.",
+      "color_grade": "Clean.",
+      "audio_sfx": "Mechanical clunk.",
+      "text_overlay": "FIRE BACK"
+    },
+    {
+      "shot_id": 20,
+      "start_s": 60.5,
+      "end_s": 64.5,
+      "duration_s": 4.0,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Medium",
+        "movement": "Static"
+      },
+      "environment": "Convoy road.",
+      "characters": [
+        {
+          "name": "Enemy Tankers",
+          "body": "Stickman",
+          "clothes_layers": "Grey uniform",
+          "hair_headgear": "Helmets",
+          "expression": "Shocked"
+        }
+      ],
+      "actions": "Tankers watch the plane fly away.",
+      "physics_events": "Smoke rising in background.",
+      "lighting": "Dusk/Fog mix.",
+      "color_grade": "Grey/Orange.",
+      "audio_sfx": "Distant plane engine.",
+      "text_overlay": "ARMORED COLUMN?"
+    },
+    {
+      "shot_id": 21,
+      "start_s": 64.5,
+      "end_s": 67.8,
+      "duration_s": 3.3,
+      "camera": {
+        "lens_mm": 28,
+        "angle": "Low angle",
+        "movement": "Tracking"
+      },
+      "environment": "Muddy grass strip.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Jacket",
+          "hair_headgear": "Helmet",
+          "expression": "Happy"
+        }
+      ],
+      "actions": "Plane lands and bounces on the grass.",
+      "physics_events": "Suspension compression; mud splashes; tire rotation.",
+      "lighting": "Evening sun.",
+      "color_grade": "Warm golden.",
+      "audio_sfx": "Grass rustle; landing thud.",
+      "text_overlay": "WITHOUT A SCRATCH"
+    },
+    {
+      "shot_id": 22,
+      "start_s": 67.8,
+      "end_s": 70.5,
+      "duration_s": 2.7,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Close-up",
+        "movement": "Static"
+      },
+      "environment": "Airstrip.",
+      "characters": [
+        {
+          "name": "Paper Kite",
+          "body": "Stickman",
+          "clothes_layers": "Jacket",
+          "hair_headgear": "Helmet",
+          "expression": "Casual"
+        }
+      ],
+      "actions": "Pilot slides a new rocket into the wing tube.",
+      "physics_events": "Metallic slide friction.",
+      "lighting": "Warm sunset.",
+      "color_grade": "Warm.",
+      "audio_sfx": "Metallic slide.",
+      "text_overlay": "FRESH ROCKETS"
+    },
+    {
+      "shot_id": 23,
+      "start_s": 70.5,
+      "end_s": 74.1,
+      "duration_s": 3.6,
+      "camera": {
+        "lens_mm": 35,
+        "angle": "Medium",
+        "movement": "Static"
+      },
+      "environment": "Airstrip.",
+      "characters": [
+        {
+          "name": "Captain",
+          "body": "Stickman",
+          "clothes_layers": "Blue uniform",
+          "hair_headgear": "Mustache",
+          "expression": "Jaw-dropped"
+        },
+        {
+          "name": "Fighter Pilots",
+          "body": "Stickman",
+          "clothes_layers": "Blue uniforms",
+          "hair_headgear": "Caps",
+          "expression": "Stunned"
+        }
+      ],
+      "actions": "Fighter pilots stare in disbelief.",
+      "physics_events": "Subtle scarf sway.",
+      "lighting": "Warm sunset.",
+      "color_grade": "Warm.",
+      "audio_sfx": "Silence/Wind.",
+      "text_overlay": "TOTAL SHOCK"
+    }
+  ],
+  "_model": "gemini-3-flash-preview"
+}

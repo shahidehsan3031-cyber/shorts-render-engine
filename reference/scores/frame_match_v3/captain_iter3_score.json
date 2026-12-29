@@ -1,0 +1,52 @@
+{
+  "overall_score": 3.5,
+  "axes": {
+    "character_model_face": 2,
+    "layers_costume": 2,
+    "cloth_physics": 1,
+    "materials_textures": 3,
+    "lighting_grade": 4,
+    "camera_lens": 6,
+    "composition": 7,
+    "environment_props": 8
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "Character is rendered as a black silhouette with no facial features or skin tone.",
+      "concrete_fix": "Check shader nodes for character mesh; ensure diffuse/albedo textures are plugged in and not overridden by a black emission or principled BSDF setting."
+    },
+    {
+      "axis": "layers_costume",
+      "gap": "Costume details (buttons, belt, scarf) are completely lost in the silhouette.",
+      "concrete_fix": "Apply proper texture maps and ensure the character mesh has sufficient geometry or normal maps to catch light for costume definition."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Character is not receiving the same ambient or key light as the environment, causing it to look like a floating cutout.",
+      "concrete_fix": "Adjust light linking or add a fill light to the character to match the environment's global illumination and shadow density."
+    },
+    {
+      "axis": "cloth_physics",
+      "gap": "Character lacks the scarf movement and dynamic cloth folds seen in the reference.",
+      "concrete_fix": "Enable cloth simulation on the scarf mesh and add a wind force field to match the reference motion."
+    }
+  ],
+  "biggest_blocker_to_10": "The character model is currently a non-textured black silhouette, failing to render any facial features, clothing details, or material properties, which completely breaks the visual continuity with the photorealistic environment.",
+  "objective_metrics": {
+    "ssim": 0.0699,
+    "palette_delta_e": 12.36,
+    "pixel_mean_delta_e": 23.37,
+    "region_delta_e": {
+      "sky": 11.55,
+      "mid_hero": 16.29,
+      "ground": 11.15
+    },
+    "lum_p05_p50_p95": [
+      2.0,
+      76.0,
+      192.0
+    ],
+    "fft_hf_mid": 0.2553
+  }
+}

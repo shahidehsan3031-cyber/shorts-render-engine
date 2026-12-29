@@ -1,0 +1,36 @@
+{
+  "overall_score": 4.5,
+  "axes": {
+    "character_model_face": 4.0,
+    "layers_costume": 3.5,
+    "cloth_physics": 3.5,
+    "materials_textures": 3.0,
+    "lighting_grade": 3.5,
+    "camera_lens": 5.0,
+    "composition": 5.5,
+    "environment_props": 3.5
+  },
+  "remaining_differences": [
+    {
+      "axis": "materials_textures",
+      "gap": "Clone exhibits high specularity and plastic-like reflections compared to the reference's matte, hand-drawn aesthetic.",
+      "concrete_blender_fix": "Set Specular to 0 in Principled BSDF and implement a multi-step ColorRamp for toon shading."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "Clone uses a harsh point light creating sharp shadows, whereas reference has soft, diffused environmental lighting.",
+      "concrete_blender_fix": "Increase light source Radius to 2m and add a warm-toned HDRI for ambient fill."
+    },
+    {
+      "axis": "character_model_face",
+      "gap": "Line weight is too thin and geometry feels overly volumetric rather than illustrative.",
+      "concrete_blender_fix": "Apply a Solidify modifier with flipped normals for a thicker 'inverted hull' outline."
+    },
+    {
+      "axis": "environment_props",
+      "gap": "Background trees are primitive cones; reference uses complex, textured silhouettes.",
+      "concrete_blender_fix": "Replace cone meshes with alpha-masked planes using forest textures and vary the Z-axis scale."
+    }
+  ],
+  "biggest_blocker_to_10": "The 3D physical material response (gloss/specular) fundamentally breaks the 2D illustrative style of the reference."
+}

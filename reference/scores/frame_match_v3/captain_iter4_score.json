@@ -1,0 +1,52 @@
+{
+  "overall_score": 4.5,
+  "axes": {
+    "character_model_face": 3,
+    "layers_costume": 5,
+    "cloth_physics": 2,
+    "materials_textures": 4,
+    "lighting_grade": 5,
+    "camera_lens": 6,
+    "composition": 7,
+    "environment_props": 6
+  },
+  "remaining_differences": [
+    {
+      "axis": "character_model_face",
+      "gap": "The face geometry is too blocky and lacks the organic, slightly rounded 'squash and stretch' appeal of the reference.",
+      "concrete_fix": "Apply a subdivision surface modifier with creasing to soften edges while maintaining the silhouette; adjust UV mapping for the mouth/eyes to match the reference's specific curvature."
+    },
+    {
+      "axis": "cloth_physics",
+      "gap": "The scarf is static and stiff compared to the dynamic, wind-blown motion in the reference.",
+      "concrete_fix": "Add a cloth simulation modifier with wind force fields and collision objects to create natural folds and movement."
+    },
+    {
+      "axis": "materials_textures",
+      "gap": "The character materials are too flat/plastic; the reference has a distinct hand-painted or stylized shader look.",
+      "concrete_fix": "Implement a custom toon shader with ramp nodes for shadow/highlight control and add a subtle noise texture to the diffuse channel to break up the digital perfection."
+    },
+    {
+      "axis": "lighting_grade",
+      "gap": "The scene lacks the high-contrast, cinematic color grading and atmospheric haze of the reference.",
+      "concrete_fix": "Add a volumetric fog pass in the compositor and apply a LUT or color grade to shift the shadows toward cool blues and highlights toward warm tones."
+    }
+  ],
+  "biggest_blocker_to_10": "The character lacks 'life' and dynamic physics; the current model feels like a static asset placed in a scene rather than an integrated, animated character.",
+  "objective_metrics": {
+    "ssim": 0.1694,
+    "palette_delta_e": 10.48,
+    "pixel_mean_delta_e": 21.88,
+    "region_delta_e": {
+      "sky": 11.59,
+      "mid_hero": 10.6,
+      "ground": 11.45
+    },
+    "lum_p05_p50_p95": [
+      12.0,
+      83.0,
+      191.0
+    ],
+    "fft_hf_mid": 0.262
+  }
+}
