@@ -1,0 +1,80 @@
+[
+  {
+    "path": "assets_v3/aircraft/angels_mustang.glb",
+    "sha256": "bd944854533aca63285abdd06e3e8ff9ed3a473f854311aa5c6a6caf1d81ff4c",
+    "size": 499704,
+    "encoded": 666272
+  },
+  {
+    "path": "reference/comparisons/v2_best_iter7_sbs.png",
+    "sha256": "0061b2b2381ba82f981e9a7dc56d16860daa0271c79c2ebe46d13bce800068e8",
+    "size": 1058677,
+    "encoded": 1411572
+  },
+  {
+    "path": "reference/comparisons/v2_peak_judge_iter5_sbs.png",
+    "sha256": "f25d29aa81bb42b215efe02b3ffd081e49caf9f3d6db54214f25f92801c50ea8",
+    "size": 1092489,
+    "encoded": 1456652
+  },
+  {
+    "path": "reference/comparisons/v3_captain_iter6.png",
+    "sha256": "0fd8c02738e5e664f473fd1026b66a1b913aea511781b73a90916a6c772a8bd5",
+    "size": 793991,
+    "encoded": 1058656
+  },
+  {
+    "path": "reference/comparisons/v3_captain_iter6_sbs.png",
+    "sha256": "b5622fcc8231011d58eb4158c086c68899d94dfd4f41c6309ab46cef13873ef3",
+    "size": 1079014,
+    "encoded": 1438688
+  },
+  {
+    "path": "reference/initial/frame_01.jpg",
+    "sha256": "ba1fea0daf15fecedec349ebb544552c612f057d1d984732727852324bde7dbb",
+    "size": 83703,
+    "encoded": 111604
+  },
+  {
+    "path": "reference/initial/frame_02.jpg",
+    "sha256": "88b15bbb990100837d59f6be0072bdeb8fe39e95789f11c56326c9922ae64fc2",
+    "size": 56542,
+    "encoded": 75392
+  },
+  {
+    "path": "reference/initial/frame_04.jpg",
+    "sha256": "e2a79f4b4156a743d035fa8aa85abe8884ad39cf559d699b497d28650685dfca",
+    "size": 46505,
+    "encoded": 62008
+  },
+  {
+    "path": "reference/initial/frame_06.jpg",
+    "sha256": "44a9b1d9e533c54ad603f0fca764ab7a6924dcc0b48c5e0b8231a6301835fcfe",
+    "size": 55355,
+    "encoded": 73808
+  },
+  {
+    "path": "reference/ref_captain.png",
+    "sha256": "95922a937f7cce92287a137d0f939a117fba53bb4f31d7f26eeae27592b2c903",
+    "size": 386766,
+    "encoded": 515688
+  },
+  {
+    "path": "reference/ref_explosion.png",
+    "sha256": "a103fd23f7df68f8881c395c863c99f43f8d35b2d36a8776725edb804dcb9197",
+    "size": 481133,
+    "encoded": 641512
+  },
+  {
+    "path": "reference/ref_flight.png",
+    "sha256": "d39733119d3257caf8a9a2a26d757d1723370582e57374e8c3816118f4ba8cf1",
+    "size": 318278,
+    "encoded": 424372
+  },
+  {
+    "path": "reference/ref_hangar.png",
+    "sha256": "7c9f52b9ac2b58a9e2b2ca772a5d50992845df99deb8d4e2436954a96772825a",
+    "size": 554133,
+    "encoded": 738844
+  }
+]

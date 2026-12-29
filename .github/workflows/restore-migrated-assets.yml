@@ -1,0 +1,38 @@
+name: Restore migrated binary files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, hashlib, json
+          root = Path(".migration-binary")
+          manifest = json.loads((root / "manifest.json").read_text())
+          for item in manifest:
+              data = base64.b64decode((root / (item["path"] + ".b64")).read_text(), validate=True)
+              if hashlib.sha256(data).hexdigest() != item["sha256"]:
+                  raise SystemExit("Checksum mismatch: " + item["path"])
+              dest = Path(item["path"])
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              dest.write_bytes(data)
+              print("Restored", dest, len(data))
+          PY
+          git rm -r .migration-binary
+          git add reference assets_v3
+      - name: Commit restored files
+        run: |
+          git config user.name "Grok Bot"
+          git config user.email "bot@grokbot.local"
+          git commit -m "Restore reference images and Mustang model"
+          git pull --rebase origin main
+          git push origin HEAD:main
