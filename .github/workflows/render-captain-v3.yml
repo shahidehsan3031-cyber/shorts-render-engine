@@ -1,0 +1,78 @@
+name: Render Captain V3 (Blender 5.3.1)
+
+on:
+  workflow_dispatch:
+    inputs:
+      iter_num:
+        description: "Iteration number (e.g. 4, 5, 6)"
+        required: true
+        default: "4"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Cache Blender 5.3.1 Linux
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-5.3.1
+          key: blender-5.3.1-v53-6dba84d904e6
+
+      - name: Install Blender 5.3.1 headless
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender-5.3.1
+          curl -fsSL "https://cdn.builder.blender.org/download/daily/blender-5.3.1-stable+v53.6dba84d904e6-linux.x64-release.tar.xz" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender-5.3.1 --strip-components=1
+          rm -f /tmp/blender.tar.xz
+          /tmp/blender-5.3.1/blender --version
+
+      - name: Cache Poly Haven & Mustang assets
+        id: cache-assets
+        uses: actions/cache@v4
+        with:
+          path: render_workspace/assets_v3
+          key: captain-v3-assets-v1
+
+      - name: Download Poly Haven CC0 & MIT Mustang assets
+        if: steps.cache-assets.outputs.cache-hit != 'true'
+        run: |
+          python3 scripts_v3/fetch_assets.py
+
+      - name: Generate procedural textures (face, rivets, wear, W decal, tire tread)
+        run: |
+          pip install --quiet pillow numpy
+          RENDER_ROOT="$PWD/render_workspace" python3 -c "
+          import pathlib, runpy, os
+          p = pathlib.Path('scripts_v3/gen_assets_v3.py')
+          s = p.read_text().replace('/workspace/engine-research/clone', os.environ['RENDER_ROOT'])
+          exec(compile(s, str(p), 'exec'), {})
+          "
+
+      - name: Render Captain V3 Iter ${{ inputs.iter_num }}
+        run: |
+          mkdir -p renders/frame_match_v3
+          RENDER_ROOT="$PWD/render_workspace" /tmp/blender-5.3.1/blender --factory-startup -b --python scripts_v3/match_captain_v3.py -- "$PWD/renders/frame_match_v3/captain_iter${{ inputs.iter_num }}.png"
+          ls -lh "renders/frame_match_v3/captain_iter${{ inputs.iter_num }}.png"
+
+      - name: Upload rendered PNG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: captain-v3-iter${{ inputs.iter_num }}
+          path: renders/frame_match_v3/captain_iter${{ inputs.iter_num }}.png
+
+      - name: Commit rendered PNG to renders branch for fast retrieval
+        run: |
+          git config user.name "Grok Bot"
+          git config user.email "bot@grokbot.local"
+          git checkout -B renders
+          git add -f "renders/frame_match_v3/captain_iter${{ inputs.iter_num }}.png"
+          git commit -m "Render captain V3 iter ${{ inputs.iter_num }}" || true
+          git push -f origin renders
