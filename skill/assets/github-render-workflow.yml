@@ -1,0 +1,72 @@
+name: Render 3D Short in Headless Blender (Cycles CPU)
+
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Cycles samples per pixel (24=fast, 48=high)"
+        required: false
+        default: "32"
+      frames_per_act:
+        description: "Frames per act (48 = 2s @ 24fps, 96 = 4s @ 24fps)"
+        required: false
+        default: "48"
+      full_hd:
+        description: "Render native 1080x1920 (true) or 540x960 preview (false)"
+        required: false
+        default: "true"
+
+jobs:
+  render-blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Blender 4.3.2 Linux x64
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-4.3.2-linux-x64
+          key: blender-4.3.2-linux-x64
+
+      - name: Install Blender 4.3.2 & ffmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg xz-utils
+          if [ ! -x ~/blender-4.3.2-linux-x64/blender ]; then
+            curl -fsSL -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+            tar -xf /tmp/blender.tar.xz -C ~
+            rm -f /tmp/blender.tar.xz
+          fi
+          ~/blender-4.3.2-linux-x64/blender --version
+
+      - name: Download CC0 Poly Haven HDRIs
+        run: |
+          mkdir -p assets/hdri
+          curl -fsSL 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr' -o assets/hdri/overcast_airfield.hdr
+          curl -fsSL 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/industrial_workshop_foundry_1k.hdr' -o assets/hdri/hangar_interior.hdr
+
+      - name: Render 5-Act 3D Short Headlessly
+        run: |
+          EXTRA_FLAG=""
+          if [ "${{ github.event.inputs.full_hd }}" = "true" ]; then
+            EXTRA_FLAG="--full-hd"
+          fi
+          ~/blender-4.3.2-linux-x64/blender -b --python-exit-code 1 -P scripts/render_final.py -- \
+            $EXTRA_FLAG \
+            --samples "${{ github.event.inputs.samples }}" \
+            --frames-per-act "${{ github.event.inputs.frames_per_act }}" \
+            --out-dir renders/final_frames
+
+      - name: Assemble 1080x1920 final.mp4 with SFX & Captions
+        run: python3 scripts/assemble_final.py
+
+      - name: Upload Rendered Short Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ricks-clone-1080x1920
+          path: |
+            final.mp4
+            RULES.md
+          retention-days: 14
