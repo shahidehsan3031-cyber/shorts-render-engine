@@ -181,3 +181,27 @@ Every technical or visual mistake discovered while cloning `RmxkjitYDWY` from sc
 - **Mistake:** Decimating Poly Haven `fir_sapling_medium` to `0.035` turned lush conifers into bare winter sticks in Iter 1; and partial file reads truncated `if __name__ == "__main__":` in an intermediate Iter 6 push.
 - **Why it happened:** High-poly needle cards collapse first under aggressive decimation; and slicing a script read with a line limit drops the tail.
 - **Rule for next time:** Keep conifer decimation at `0.16–0.22` (lush silhouette, ~20s CPU render) and always run `python3 -m py_compile` + check `__main__` presence before launching a render or pushing to CI.
+
+### Rule 36: Reference softness is not the look; never add blur, grain or compression to match a low-quality reference grab
+- **Mistake:** v3 planned "slight blur, grain and video-compression softness" because the old reference frame looked soft.
+- **Why it happened:** The old reference was a low-quality 608x1080 grab, not the creators' real output.
+- **Rule for next time:** Keep renders crisp. Get the best source first: download the 1440x2560 stream (yt-dlp on the owner's laptop works; the box is blocked) and pick the sharpest still frame of the same shot.
+
+### Rule 37: CopyFromBox cannot write outside the user's home folder on the laptop
+- **Mistake:** Copying to `C:\ShortsEngine\` was refused.
+- **Why it happened:** File copy tools are limited to the home folder on that computer.
+- **Rule for next time:** Copy to `ShortsEngine/...` (lands in `C:\Users\shahi\ShortsEngine\`) and set `RENDER_ROOT` to that folder.
+
+### Rule 38: Procedural weave at scale ~1000/m is sub-pixel and invisible; check thread size in pixels
+- **Mistake:** v4 iter1 weave (scale 1100 per metre) did not show on the coat.
+- **Why it happened:** At ~230 px per metre on the character, threads were ~0.25 px.
+- **Rule for next time:** Size weave so one thread is 1.5–3 px on the output (about 80–150 per metre at 540x960), and verify with a zoomed coat crop before scoring.
+
+### Rule 39: A pinned cloth sim makes a hanging tail; a draped scarf across the chest must be authored
+- **Mistake:** The simulated scarf hung straight down in v3 and v4 iter1–2, while the reference scarf lies diagonally across the chest.
+- **Why it happened:** Gravity dominates a free-hanging pinned strip.
+- **Rule for next time:** For a still frame where the scarf is draped/tucked, model the drape as a shaped band on the chest; keep simulation for moving, wind-blown scarves.
+
+### Rule 40: Compare rounds on the same reference, and re-score the previous best on the new reference
+- **Mistake:** Swapping to the HQ reference changes SSIM and dE, so raw numbers from v3 were not directly comparable.
+- **Rule for next time:** When the reference changes, re-score the previous best against it (done: v3 iter6 = SSIM 0.240, pal dE 8.89, sky dE 16.47 on the HQ ref) and report both.
