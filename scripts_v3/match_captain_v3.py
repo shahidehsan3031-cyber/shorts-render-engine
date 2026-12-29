@@ -126,8 +126,8 @@ def make_ground_material():
 
     # Darken & warm-earth tint to match ref_captain dark earthy mud
     hsv = nt.nodes.new("ShaderNodeHueSaturation")
-    hsv.inputs["Saturation"].default_value = 0.82
-    hsv.inputs["Value"].default_value = 0.92
+    hsv.inputs["Saturation"].default_value = 0.65
+    hsv.inputs["Value"].default_value = 1.45
     nt.links.new(tex_d.outputs["Color"], hsv.inputs["Color"])
 
     # AO multiply for deep muddy crevices
@@ -517,9 +517,9 @@ def build_p51_from_glb(world_col):
     # Place aircraft angled nose right-front, matching ref_captain.png silhouette!
     # In angels_mustang.glb, nose is +Y, left wing is -X, right wing is +X.
     # Rotate Z by ~ -118 deg so nose (+Y) points toward camera-right-front (+X, -Y) and left wing (-X) extends left!
-    root.location = (-0.52, 3.85, 1.54)
-    root.rotation_euler = (math.radians(-7.5), math.radians(1.5), math.radians(-128.0))
-    root.scale = (0.84, 0.84, 0.84)
+    root.location = (-0.75, 4.75, 1.58)
+    root.rotation_euler = (math.radians(-8.5), math.radians(2.0), math.radians(-152.0))
+    root.scale = (0.80, 0.80, 0.80)
     world_col.objects.link(root)
 
     before = set(bpy.data.objects)
@@ -760,7 +760,7 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
 
     mat_skin = make_pbr("Mat_CapSkin", (0.90, 0.85, 0.78), roughness=0.68)
     mat_hair = make_pbr("Mat_CapHair", (0.004, 0.005, 0.008), roughness=0.88, coat=0.0)
-    mat_tunic = make_pbr("Mat_CapTunic", (0.052, 0.155, 0.39), roughness=0.78, bump_scale=55.0, bump_strength=0.07, sheen=0.45)
+    mat_tunic = make_pbr("Mat_CapTunic", (0.060, 0.190, 0.48), roughness=0.76, bump_scale=55.0, bump_strength=0.08, sheen=0.45)
     mat_shorts = make_pbr("Mat_CapShorts", (0.048, 0.130, 0.32), roughness=0.80, sheen=0.35)
     mat_scarf = make_pbr("Mat_CapScarf", (0.68, 0.76, 0.86), roughness=0.50, bump_scale=40.0, bump_strength=0.04, sheen=0.85)
     mat_belt = make_pbr("Mat_CapBelt", (0.015, 0.016, 0.020), roughness=0.35)
@@ -795,10 +795,10 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     add_part(head, mat_skin, parent=head_empty, outline=0.013)
 
     # --- 2. JET-BLACK SWOOPED HAIR (Fuller rounded quiff wave hugging forehead, no boxy ear flaps!) ---
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=18, radius=0.255, location=(-0.015, 0.015, 0.215))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=18, radius=0.258, location=(-0.015, 0.015, 0.245))
     hair = bpy.context.active_object
     hair.name = "Cap_Hair"
-    hair.scale = (1.02, 0.80, 0.56)
+    hair.scale = (1.04, 0.84, 0.76)
     bm = bmesh.new(); bm.from_mesh(hair.data)
     for v in bm.verts:
         # Organic pompadour wave higher on viewer-left (-X) dipping slightly on viewer-right (+X)
@@ -1047,7 +1047,7 @@ def setup_lighting_and_world(scene):
 
     # Camera-Ray Dramatic Billowing Overcast Cumulus Sky matching ref_captain (#63727d .. #b4cbdf)
     bg_cam = nt.nodes.new("ShaderNodeBackground")
-    bg_cam.inputs["Strength"].default_value = 1.25
+    bg_cam.inputs["Strength"].default_value = 1.48
     cn1 = nt.nodes.new("ShaderNodeTexNoise")
     cn1.inputs["Scale"].default_value = 4.2
     cn1.inputs["Detail"].default_value = 9.0
@@ -1056,10 +1056,10 @@ def setup_lighting_and_world(scene):
     nt.links.new(tc.outputs["Generated"], cn1.inputs["Vector"])
 
     cr_sky = nt.nodes.new("ShaderNodeValToRGB")
-    cr_sky.color_ramp.elements[0].position = 0.28
-    cr_sky.color_ramp.elements[0].color = (0.14, 0.21, 0.31, 1.0)  # stormy slate-blue cloud belly
-    cr_sky.color_ramp.elements[1].position = 0.74
-    cr_sky.color_ramp.elements[1].color = (0.58, 0.70, 0.82, 1.0)  # overcast bright cloud break
+    cr_sky.color_ramp.elements[0].position = 0.26
+    cr_sky.color_ramp.elements[0].color = (0.18, 0.30, 0.46, 1.0)  # cool steel-blue overcast cloud belly
+    cr_sky.color_ramp.elements[1].position = 0.72
+    cr_sky.color_ramp.elements[1].color = (0.56, 0.74, 0.94, 1.0)  # LOOKDEV #b4cbdf cool bright cloud break
     nt.links.new(cn1.outputs["Fac"], cr_sky.inputs["Fac"])
     nt.links.new(cr_sky.outputs["Color"], bg_cam.inputs["Color"])
 
@@ -1074,8 +1074,8 @@ def setup_lighting_and_world(scene):
     bpy.ops.object.light_add(type="SUN", location=(-4.0, -3.0, 8.0), rotation=(math.radians(46), math.radians(-22), math.radians(-28)))
     sun = bpy.context.active_object
     sun.name = "Overcast_KeySun"
-    sun.data.energy = 0.38
-    sun.data.angle = math.radians(58.0)
+    sun.data.energy = 0.14
+    sun.data.angle = math.radians(78.0)
 
     # Low-lying atmospheric airfield mist box for cinematic aerial depth (Y = 4.5..24, Z = 0..5)
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 14.0, 2.5))
@@ -1114,17 +1114,18 @@ def setup_compositor_v53(scene):
         if "Size" in glare.inputs:
             glare.inputs["Size"].default_value = 0.65
 
-    cb = ng.nodes.new("CompositorNodeColorBalance")
-    if "Type" in cb.inputs:
-        cb.inputs["Type"].default_value = "Lift/Gamma/Gain"
-    else:
-        cb.correction_method = "LIFT_GAMMA_GAIN"
-    try:
-        cb.lift = (0.96, 0.99, 1.035)
-        cb.gamma = (0.96, 0.99, 1.025)
-        cb.gain = (0.95, 0.995, 1.045)
-    except Exception:
-        pass
+    # Guaranteed Blender 5.3 cool steel-blue grade (LOOKDEV: shadows #222f40, mids #63727d, highlights #b4cbdf)
+    cb = ng.nodes.new("ShaderNodeMix")
+    cb.data_type = "RGBA"
+    cb.blend_type = "MULTIPLY"
+    cb.inputs["Factor"].default_value = 0.32
+    cb.inputs["B"].default_value = (0.76, 0.90, 1.12, 1.0)
+    # Shadow floor lift toward cool navy #222f40 (p05 -> ~32/255)
+    lift_mix = ng.nodes.new("ShaderNodeMix")
+    lift_mix.data_type = "RGBA"
+    lift_mix.blend_type = "ADD"
+    lift_mix.inputs["Factor"].default_value = 0.032
+    lift_mix.inputs["B"].default_value = (0.14, 0.22, 0.36, 1.0)
 
     hsv = ng.nodes.new("CompositorNodeHueSat")
     hsv.inputs["Saturation"].default_value = 0.80
@@ -1139,12 +1140,13 @@ def setup_compositor_v53(scene):
     mix_vig = ng.nodes.new("ShaderNodeMix")
     mix_vig.data_type = "RGBA"
     mix_vig.blend_type = "MULTIPLY"
-    mix_vig.inputs["Factor"].default_value = 0.24
+    mix_vig.inputs["Factor"].default_value = 0.14
     ng.links.new(ell.outputs["Mask"], blur.inputs["Image"])
 
     ng.links.new(rl.outputs["Image"], glare.inputs["Image"])
-    ng.links.new(glare.outputs["Image"], cb.inputs["Image"])
-    ng.links.new(cb.outputs["Image"], hsv.inputs["Image"])
+    ng.links.new(glare.outputs["Image"], cb.inputs["A"])
+    ng.links.new(cb.outputs["Result"], lift_mix.inputs["A"])
+    ng.links.new(lift_mix.outputs["Result"], hsv.inputs["Image"])
     ng.links.new(hsv.outputs["Image"], mix_vig.inputs["A"])
     ng.links.new(blur.outputs["Image"], mix_vig.inputs["B"])
     ng.links.new(mix_vig.outputs["Result"], out.inputs["Image"])
@@ -1182,7 +1184,7 @@ def build_scene():
         scene.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         scene.view_settings.look = "None"
-    scene.view_settings.exposure = 0.12
+    scene.view_settings.exposure = 0.52
 
     setup_lighting_and_world(scene)
     build_environment(world_col)
@@ -1198,49 +1200,3 @@ def build_scene():
     cam.data.dof.focus_distance = 3.60
     cam.data.dof.aperture_fstop = 1.6
     target = Vector((0.06, 0.85, 1.10))
-    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
-    scene.camera = cam
-
-    setup_compositor_v53(scene)
-
-    # Exclude every WorldEnv mesh from Line Art raycasting (huge speedup!)
-    for obj in world_col.objects:
-        if obj.type == "MESH":
-            obj.lineart.usage = "EXCLUDE"
-
-    # Step frames 1 -> HERO_FRAME so the real Cloth Simulation + Wind settles naturally!
-    t_sim = time.time()
-    for f in range(1, HERO_FRAME + 1):
-        scene.frame_set(f)
-    print(f"Cloth sim 1..{HERO_FRAME} finished in {time.time() - t_sim:.1f}s")
-
-    # NOW add Blender 5.3 Grease Pencil Line Art restricted strictly to Character collection!
-    bpy.ops.object.grease_pencil_add(type="LINEART_COLLECTION")
-    gp = bpy.context.active_object
-    gp.name = "Character_LineArt"
-    link_to_col(gp, char_col)
-    if gp.data.materials:
-        gmat = gp.data.materials[0]
-        if gmat.grease_pencil:
-            gmat.grease_pencil.color = (0.005, 0.010, 0.022, 1.0)
-    for m in gp.modifiers:
-        if m.type == "LINEART":
-            m.source_type = "COLLECTION"
-            m.source_collection = char_col
-            m.use_contour = True
-            m.use_crease = True
-            m.crease_threshold = math.radians(65.0)
-            m.use_intersection = True
-            m.use_material = True
-            m.radius = 0.0038
-            m.opacity = 0.92
-
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    scene.render.filepath = OUT_PATH
-    t0 = time.time()
-    bpy.ops.render.render(write_still=True)
-    print(f"RENDERED V3 {OUT_PATH} in {time.time() - t0:.1f}s")
-
-
-if __name__ == "__main__":
-    build_scene()
