@@ -282,8 +282,8 @@ def make_p51_blue_material():
     # Base deep WWII navy paint mixed with grime
     mix_navy = nt.nodes.new("ShaderNodeMix")
     mix_navy.data_type = "RGBA"
-    mix_navy.inputs["A"].default_value = (0.018, 0.042, 0.115, 1.0)
-    mix_navy.inputs["B"].default_value = (0.042, 0.088, 0.210, 1.0)
+    mix_navy.inputs["A"].default_value = (0.010, 0.025, 0.085, 1.0)
+    mix_navy.inputs["B"].default_value = (0.026, 0.058, 0.165, 1.0)
     nt.links.new(gnoise.outputs["Fac"], mix_navy.inputs["Factor"])
 
     # Mix white cowling stripes
@@ -517,9 +517,9 @@ def build_p51_from_glb(world_col):
     # Place aircraft angled nose right-front, matching ref_captain.png silhouette!
     # In angels_mustang.glb, nose is +Y, left wing is -X, right wing is +X.
     # Rotate Z by ~ -118 deg so nose (+Y) points toward camera-right-front (+X, -Y) and left wing (-X) extends left!
-    root.location = (-0.60, 4.45, 1.52)
-    root.rotation_euler = (math.radians(-8.5), math.radians(2.0), math.radians(-142.0))
-    root.scale = (0.82, 0.82, 0.82)
+    root.location = (-0.52, 3.85, 1.54)
+    root.rotation_euler = (math.radians(-7.5), math.radians(1.5), math.radians(-128.0))
+    root.scale = (0.84, 0.84, 0.84)
     world_col.objects.link(root)
 
     before = set(bpy.data.objects)
@@ -554,6 +554,13 @@ def build_p51_from_glb(world_col):
             o.data.materials.append(mat_spin)
         elif nm.startswith("Blade_"):
             o.data.materials.append(mat_prop)
+            # Widen blades for iconic thick WWII paddle-prop silhouette matching ref_captain
+            bm_b = bmesh.new(); bm_b.from_mesh(o.data)
+            for v in bm_b.verts:
+                v.co.x *= 1.38
+                v.co.y *= 1.15
+                v.co.z *= 1.12
+            bm_b.to_mesh(o.data); bm_b.free()
         elif nm in ("Fuselage", "DorsalFillet", "Fin", "Rudder", "RadiatorScoop"):
             o.data.materials.append(mat_navy)
         elif nm.startswith("Wing_") or nm.startswith("Flap_") or nm.startswith("Aileron_") or nm.startswith("Stabilizer_") or nm.startswith("Elevator_"):
@@ -567,8 +574,10 @@ def build_p51_from_glb(world_col):
 
     # Symmetric rotational motion blur on native Propeller empty (Rule 27: frame 23 -> 25 for HERO_FRAME=24)
     if prop_hub is not None:
-        base_rot = math.radians(32.0)
-        spin_delta = math.radians(14.0)
+        # CRITICAL: glTF imports objects with rotation_mode='QUATERNION'; switch to 'XYZ' so rotation_euler keyframes animate!
+        prop_hub.rotation_mode = "XYZ"
+        base_rot = math.radians(36.0)
+        spin_delta = math.radians(18.0)
         prop_hub.rotation_euler = (0.0, base_rot - spin_delta, 0.0)
         prop_hub.keyframe_insert(data_path="rotation_euler", frame=HERO_FRAME - 1)
         prop_hub.rotation_euler = (0.0, base_rot, 0.0)
@@ -744,13 +753,14 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     double-breasted royal blue tunic with displaced sleeve wrinkles, REAL Blender 5.3 Cloth Sim + Wind scarf,
     white sculpted gloves, black stick legs, and Grease Pencil Line Art restricted to char_col."""
     root = bpy.data.objects.new("Captain_Root", None)
-    root.location = (-0.30, -0.25, 0.0)
-    root.rotation_euler = (0.0, 0.0, math.radians(4.0))
+    root.location = (-0.28, 0.18, -0.02)
+    root.rotation_euler = (0.0, 0.0, math.radians(3.0))
+    root.scale = (0.86, 0.86, 0.86)
     char_col.objects.link(root)
 
-    mat_skin = make_pbr("Mat_CapSkin", (0.84, 0.79, 0.73), roughness=0.62)
-    mat_hair = make_pbr("Mat_CapHair", (0.010, 0.012, 0.016), roughness=0.42, coat=0.15)
-    mat_tunic = make_pbr("Mat_CapTunic", (0.065, 0.165, 0.38), roughness=0.78, bump_scale=55.0, bump_strength=0.06, sheen=0.45)
+    mat_skin = make_pbr("Mat_CapSkin", (0.90, 0.85, 0.78), roughness=0.68)
+    mat_hair = make_pbr("Mat_CapHair", (0.004, 0.005, 0.008), roughness=0.88, coat=0.0)
+    mat_tunic = make_pbr("Mat_CapTunic", (0.052, 0.155, 0.39), roughness=0.78, bump_scale=55.0, bump_strength=0.07, sheen=0.45)
     mat_shorts = make_pbr("Mat_CapShorts", (0.048, 0.130, 0.32), roughness=0.80, sheen=0.35)
     mat_scarf = make_pbr("Mat_CapScarf", (0.68, 0.76, 0.86), roughness=0.50, bump_scale=40.0, bump_strength=0.04, sheen=0.85)
     mat_belt = make_pbr("Mat_CapBelt", (0.015, 0.016, 0.020), roughness=0.35)
@@ -778,35 +788,31 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.0))
     head = bpy.context.active_object
     head.name = "Cap_Head"
-    head.scale = (0.43, 0.34, 0.44)
+    head.scale = (0.44, 0.34, 0.41)
     bev = head.modifiers.new("Bevel", "BEVEL")
     bev.width = 0.14
     bev.segments = 6
     add_part(head, mat_skin, parent=head_empty, outline=0.013)
 
-    # --- 2. JET-BLACK SWOOPED HAIR (Taller pompadour wave hugging forehead like ref_captain!) ---
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-0.01, 0.02, 0.23))
+    # --- 2. JET-BLACK SWOOPED HAIR (Fuller rounded quiff wave hugging forehead, no boxy ear flaps!) ---
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=18, radius=0.255, location=(-0.015, 0.015, 0.215))
     hair = bpy.context.active_object
     hair.name = "Cap_Hair"
-    hair.scale = (0.48, 0.40, 0.24)
-    sub = hair.modifiers.new("Subsurf", "SUBSURF"); sub.levels = 3; sub.render_levels = 3
-    # Sculpt wave profile via bmesh
+    hair.scale = (1.02, 0.80, 0.56)
     bm = bmesh.new(); bm.from_mesh(hair.data)
     for v in bm.verts:
+        # Organic pompadour wave higher on viewer-left (-X) dipping slightly on viewer-right (+X)
         if v.co.x < 0 and v.co.z > 0:
-            v.co.z += 0.18  # higher left-side quiff
-        if v.co.y < 0 and v.co.z < 0:
-            v.co.z -= 0.08  # front hairline dip
+            v.co.z += 0.065 * (-v.co.x / 0.25)
+        if v.co.z < -0.02 and v.co.y < 0:
+            v.co.z = -0.02 + 0.04 * math.sin(v.co.x * 8.0)
     bm.to_mesh(hair.data); bm.free()
-    add_part(hair, mat_hair, parent=head_empty, outline=0.012)
-
-    # Side hair temples hugging sides of head
-    for sx in (-0.215, 0.215):
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx, 0.03, 0.06))
-        sh = bpy.context.active_object
-        sh.scale = (0.065, 0.30, 0.24)
-        b = sh.modifiers.new("Bevel", "BEVEL"); b.width = 0.02; b.segments = 3
-        add_part(sh, mat_hair, parent=head_empty, outline=0.008)
+    add_part(hair, mat_hair, parent=head_empty, outline=0.010)
+    # Subtle sideburns tucked flush into head edges
+    for sx in (-0.210, 0.210):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=10, radius=0.045, location=(sx, 0.01, 0.12))
+        sb = bpy.context.active_object; sb.scale = (0.55, 1.8, 2.1)
+        add_part(sb, mat_hair, parent=head_empty, outline=0.005)
 
     # --- 3. CRISP 2D ALPHA FACE SPRITE (flush on front of rounded-cube head) ---
     mat_face = bpy.data.materials.new("Mat_CapFaceV3")
@@ -822,7 +828,7 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
-    bpy.ops.mesh.primitive_plane_add(size=0.38, location=(0.0, -0.184, -0.015), rotation=(math.pi / 2, 0.0, 0.0))
+    bpy.ops.mesh.primitive_plane_add(size=0.42, location=(0.0, -0.178, -0.015), rotation=(math.pi / 2, 0.0, 0.0))
     fplane = bpy.context.active_object
     fplane.name = "Cap_FaceSprite"
     fplane.data.materials.append(mat_face)
@@ -885,18 +891,22 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     wrinkle_tex.turbulence = 4.0
 
     for side in (-1, 1):
-        # Upper/Lower sleeve cylinder with high subdivisions + anisotropic wrinkle displacement
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.062, depth=0.44,
-                                            location=(side * 0.225, -0.015, 0.87),
-                                            rotation=(math.radians(5), math.radians(side * 12), 0.0))
+        # Smooth shoulder cap
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=12, radius=0.066,
+                                             location=(side * 0.185, -0.008, 1.035))
+        shld = bpy.context.active_object; shld.scale = (1.05, 0.92, 0.95)
+        add_part(shld, mat_tunic, outline=0.007)
+        # Tapered sleeve cylinder with subtle horizontal fabric wrinkle displacement
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.056, depth=0.38,
+                                            location=(side * 0.222, -0.018, 0.855),
+                                            rotation=(math.radians(4), math.radians(side * 10), 0.0))
         slv = bpy.context.active_object
         slv.name = f"Cap_Sleeve_{side}"
-        sub = slv.modifiers.new("Sub", "SUBSURF"); sub.levels = 2; sub.render_levels = 2
         disp = slv.modifiers.new("Wrinkles", "DISPLACE")
         disp.texture = wrinkle_tex
-        disp.strength = 0.014
+        disp.strength = 0.009
         disp.mid_level = 0.5
-        add_part(slv, mat_tunic, outline=0.008)
+        add_part(slv, mat_tunic, outline=0.007)
 
         # White cuff band
         bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.064, depth=0.042,
@@ -919,12 +929,12 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     # --- 6. STICK-FIGURE BLACK LEGS + DYNAMIC STRIDE + SMALL DARK SHOES ---
     # Viewer's left leg (character's right) planted, viewer's right leg stepping forward
     leg_specs = [
-        (-0.088, Vector((-0.088, 0.0, 0.50)), Vector((-0.105, -0.02, 0.08)), False),
-        (0.088,  Vector((0.088, 0.0, 0.50)),  Vector((0.095, -0.11, 0.06)),  True),
+        (-0.082, Vector((-0.082, 0.0, 0.50)), Vector((-0.095, -0.02, 0.045)), False),
+        (0.082,  Vector((0.082, 0.0, 0.50)),  Vector((0.090, -0.10, 0.035)),  True),
     ]
     for idx, (sx, p0, p1, stepping) in enumerate(leg_specs):
         v = p1 - p0
-        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.018, depth=v.length, location=p0 + v * 0.5)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.014, depth=v.length, location=p0 + v * 0.5)
         leg = bpy.context.active_object
         leg.name = f"Cap_Leg_{idx}"
         leg.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
@@ -953,11 +963,11 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     add_part(collar, mat_scarf, outline=0.007)
 
     # Flowing Scarf Tail: subdivided silk ribbon pinned at neck-right, draped down chest & blown by WIND!
-    bpy.ops.mesh.primitive_grid_add(x_subdivisions=14, y_subdivisions=28, size=1.0, location=(0.05, -0.155, 0.96))
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=18, y_subdivisions=32, size=1.0, location=(0.105, -0.155, 0.97))
     tail = bpy.context.active_object
     tail.name = "Cap_ScarfTail"
-    tail.scale = (0.14, 0.34, 1.0)
-    tail.rotation_euler = (math.radians(82.0), math.radians(-14.0), math.radians(-10.0))
+    tail.scale = (0.14, 0.36, 1.0)
+    tail.rotation_euler = (math.radians(78.0), math.radians(-24.0), math.radians(-18.0))
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
 
     # Pin top 3 rows of vertices so scarf hangs naturally from neck collar
@@ -973,7 +983,7 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     cl.settings.mass = 0.14
     cl.settings.tension_stiffness = 6.0
     cl.settings.compression_stiffness = 6.0
-    cl.settings.bending_stiffness = 0.15
+    cl.settings.bending_stiffness = 0.04
     cl.settings.air_damping = 1.2
     cl.settings.vertex_group_mass = "Pin"
     cl.collision_settings.use_collision = True
@@ -991,8 +1001,8 @@ def build_captain_with_cloth_and_lineart(char_col, scene):
     bpy.ops.object.effector_add(type="WIND", location=(-1.2, -0.6, 1.0), rotation=(0.0, math.radians(78.0), math.radians(-15.0)))
     wind = bpy.context.active_object
     wind.name = "Airfield_Wind"
-    wind.field.strength = 85.0
-    wind.field.noise = 3.5
+    wind.field.strength = 210.0
+    wind.field.noise = 6.5
     wind.field.flow = 1.5
     link_to_col(wind, char_col)
 
@@ -1021,32 +1031,68 @@ def setup_lighting_and_world(scene):
     env.image = bpy.data.images.load(f"{ASSETS_V3}/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr", check_existing=True)
     nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
 
-    # Desaturate sunny blue HDRI into moody overcast slate-grey-blue clouds matching ref_captain!
+    # Real HDRI for physically accurate GI lighting
     hsv_w = nt.nodes.new("ShaderNodeHueSaturation")
-    hsv_w.inputs["Saturation"].default_value = 0.32
-    hsv_w.inputs["Value"].default_value = 0.92
+    hsv_w.inputs["Saturation"].default_value = 0.35
+    hsv_w.inputs["Value"].default_value = 0.90
     nt.links.new(env.outputs["Color"], hsv_w.inputs["Color"])
-
-    bc = nt.nodes.new("ShaderNodeBrightContrast")
-    bc.inputs["Bright"].default_value = -0.04
-    bc.inputs["Contrast"].default_value = 0.22
-    nt.links.new(hsv_w.outputs["Color"], bc.inputs["Color"])
 
     tint = nt.nodes.new("ShaderNodeMix")
     tint.data_type = "RGBA"
     tint.blend_type = "MULTIPLY"
     tint.inputs["Factor"].default_value = 0.48
-    tint.inputs["B"].default_value = (0.76, 0.88, 1.05, 1.0)
-    nt.links.new(bc.outputs["Color"], tint.inputs["A"])
+    tint.inputs["B"].default_value = (0.74, 0.88, 1.08, 1.0)
+    nt.links.new(hsv_w.outputs["Color"], tint.inputs["A"])
     nt.links.new(tint.outputs["Result"], bg.inputs["Color"])
-    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+    # Camera-Ray Dramatic Billowing Overcast Cumulus Sky matching ref_captain (#63727d .. #b4cbdf)
+    bg_cam = nt.nodes.new("ShaderNodeBackground")
+    bg_cam.inputs["Strength"].default_value = 1.25
+    cn1 = nt.nodes.new("ShaderNodeTexNoise")
+    cn1.inputs["Scale"].default_value = 4.2
+    cn1.inputs["Detail"].default_value = 9.0
+    cn1.inputs["Roughness"].default_value = 0.62
+    cn1.inputs["Distortion"].default_value = 0.45
+    nt.links.new(tc.outputs["Generated"], cn1.inputs["Vector"])
+
+    cr_sky = nt.nodes.new("ShaderNodeValToRGB")
+    cr_sky.color_ramp.elements[0].position = 0.28
+    cr_sky.color_ramp.elements[0].color = (0.14, 0.21, 0.31, 1.0)  # stormy slate-blue cloud belly
+    cr_sky.color_ramp.elements[1].position = 0.74
+    cr_sky.color_ramp.elements[1].color = (0.58, 0.70, 0.82, 1.0)  # overcast bright cloud break
+    nt.links.new(cn1.outputs["Fac"], cr_sky.inputs["Fac"])
+    nt.links.new(cr_sky.outputs["Color"], bg_cam.inputs["Color"])
+
+    lp_w = nt.nodes.new("ShaderNodeLightPath")
+    mix_w = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp_w.outputs["Is Camera Ray"], mix_w.inputs["Fac"])
+    nt.links.new(bg.outputs["Background"], mix_w.inputs[1])
+    nt.links.new(bg_cam.outputs["Background"], mix_w.inputs[2])
+    nt.links.new(mix_w.outputs["Shader"], out.inputs["Surface"])
 
     # Soft directional overcast top-left key light for rich contact shadows under tires/chin/scarf
     bpy.ops.object.light_add(type="SUN", location=(-4.0, -3.0, 8.0), rotation=(math.radians(46), math.radians(-22), math.radians(-28)))
     sun = bpy.context.active_object
     sun.name = "Overcast_KeySun"
-    sun.data.energy = 0.68
-    sun.data.angle = math.radians(42.0)  # soft overcast diffused shadows!
+    sun.data.energy = 0.38
+    sun.data.angle = math.radians(58.0)
+
+    # Low-lying atmospheric airfield mist box for cinematic aerial depth (Y = 4.5..24, Z = 0..5)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 14.0, 2.5))
+    mbox = bpy.context.active_object
+    mbox.name = "Aerial_MistBox"
+    mbox.scale = (36.0, 20.0, 5.5)
+    mmat = bpy.data.materials.new("Mat_AerialMist")
+    mmat.use_nodes = True
+    mnt = mmat.node_tree; mnt.nodes.clear()
+    mout = mnt.nodes.new("ShaderNodeOutputMaterial")
+    vs = mnt.nodes.new("ShaderNodeVolumeScatter")
+    vs.inputs["Color"].default_value = (0.72, 0.82, 0.94, 1.0)
+    vs.inputs["Density"].default_value = 0.011
+    vs.inputs["Anisotropy"].default_value = 0.35
+    mnt.links.new(vs.outputs["Volume"], mout.inputs["Volume"])
+    mbox.data.materials.append(mmat)
+    mbox.lineart.usage = "EXCLUDE"  # soft overcast diffused shadows!
     sun.data.color = (0.86, 0.93, 1.0)
 
 
@@ -1081,7 +1127,7 @@ def setup_compositor_v53(scene):
         pass
 
     hsv = ng.nodes.new("CompositorNodeHueSat")
-    hsv.inputs["Saturation"].default_value = 0.86
+    hsv.inputs["Saturation"].default_value = 0.80
 
     # Radial Vignette using ShaderNodeMix (Blender 5.3 replaces CompositorNodeMixRGB)
     ell = ng.nodes.new("CompositorNodeEllipseMask")
@@ -1136,7 +1182,7 @@ def build_scene():
         scene.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         scene.view_settings.look = "None"
-    scene.view_settings.exposure = 0.05
+    scene.view_settings.exposure = 0.12
 
     setup_lighting_and_world(scene)
     build_environment(world_col)
@@ -1149,8 +1195,8 @@ def build_scene():
     cam.data.lens = 35.0
     cam.data.sensor_width = 36.0
     cam.data.dof.use_dof = True
-    cam.data.dof.focus_distance = 3.20
-    cam.data.dof.aperture_fstop = 1.8
+    cam.data.dof.focus_distance = 3.60
+    cam.data.dof.aperture_fstop = 1.6
     target = Vector((0.06, 0.85, 1.10))
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
     scene.camera = cam
